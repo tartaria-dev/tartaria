@@ -15,7 +15,8 @@ TimeoutStopSec=120
 RuntimeDirectory=subsystem-filesystemd
 RuntimeDirectoryMode=755
 StateDirectory=subsystem
-ExecStart=/usr/lib/subsystem/daemon/subsystem-filesystemd
+Environment=PYTHONPATH=/usr/lib/subsystem/daemon
+ExecStart=/usr/bin/python3 -m filesystemd
 Restart=on-failure
 RestartSec=2
 
