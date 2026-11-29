@@ -100,6 +100,7 @@ xwayland-satellite
 alsa-firmware
 linux-firmware-intel
 pipewire
+pipewire-alsa
 pipewire-audio
 pipewire-ffado
 pipewire-libcamera
