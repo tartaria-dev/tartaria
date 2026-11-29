@@ -65,3 +65,7 @@ def main():
         attempt_shutdown(1)
 
     attempt_shutdown()
+
+
+if __name__ == "__main__":
+    main()
