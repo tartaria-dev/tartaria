@@ -15,7 +15,8 @@ KillSignal=SIGTERM
 KillMode=mixed
 TimeoutStartSec=300
 TimeoutStopSec=180
-ExecStart=/usr/lib/subsystem/daemon/subsystem-containerd
+Environment=PYTHONPATH=/usr/lib/subsystem/daemon
+ExecStart=/usr/bin/python3 -m containerd
 Restart=always
 RestartSec=2
 
