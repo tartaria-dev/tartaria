@@ -30,7 +30,7 @@ options:
     -l, --link <command>            link <command> from the host
     -u, --unlink <command>          unlink <command> linked from the host
     -r, --root <command>            execute <command> on the host as root, requires user authentication
-    <command>                       execute <command> on the host
+    <command>                       execute <command> on the host (leave empty to open a host shell)
 
 EOF
 }
@@ -95,9 +95,8 @@ exec_root() {
 
 exec_norm() {
     if [[ -z "$*" ]]; then
-        echo "[!!!] No command provided."
-        help
-        exit 1
+        echo ""
+        host-spawn env SHELL_PROMPT_PREFIX="$(printf '\033[36m[host] \033[0m')" /bin/fish -l
     fi
 
     host-spawn env SUBSYSTEM_BYPASS=1 bash -lic "$(printf '%q ' "$@")"
