@@ -13,7 +13,7 @@ def mount_erofs(
     suid_range: int,
     sgid_start: int,
     sgid_range: int,
-):
+) -> None:
     run(
         [
             "mount",
@@ -31,7 +31,7 @@ def mount_erofs(
     )
 
 
-def mount_overlay(lowerdir: Path, upperdir: Path, workdir: Path, dst: Path):
+def mount_overlay(lowerdir: Path, upperdir: Path, workdir: Path, dst: Path) -> None:
     run(
         [
             "mount",
@@ -53,7 +53,7 @@ def mount_idbind_norm(
     suid_range: int,
     sgid_start: int,
     sgid_range: int,
-):
+) -> None:
     run(
         [
             "mount",
@@ -70,7 +70,9 @@ def mount_idbind_norm(
     )
 
 
-def mount_idbind_fuse(src: Path, dst: Path, *, suid_start: int, sgid_start: int):
+def mount_idbind_fuse(
+    src: Path, dst: Path, *, suid_start: int, sgid_start: int
+) -> None:
     run(
         [
             "bindfs",

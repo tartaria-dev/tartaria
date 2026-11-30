@@ -10,13 +10,15 @@ from shared.classes import OperationRefusedError, ShutdownRequested
 
 from .rootfs_mgmt import operational_users, rootfs_mount, rootfs_unmount
 
-logger = logging.getLogger("filesystemd(handler)")
+logger = logging.getLogger("filesystemd(main_handler)")
 
 
 class RequestHandler(socketserver.StreamRequestHandler):
     timeout = 120
 
-    def handle(self):
+    logger.info("Filesystem mount/unmount request handler initialized.")
+
+    def handle(self) -> None:
         creds = self.request.getsockopt(
             socket.SOL_SOCKET, socket.SO_PEERCRED, struct.calcsize("3i")
         )

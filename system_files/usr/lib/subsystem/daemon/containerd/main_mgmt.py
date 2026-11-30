@@ -9,10 +9,10 @@ from shared.utils import check_shutdown_state, run, shutdown
 from .ctr_cmd import container_cmd
 from .ctr_utils import filesystemd_call, get_filesystemd_state, user_hash
 
-logger = logging.getLogger("containerd(ctr-mgmt)")
+logger = logging.getLogger("containerd(main_mgmt)")
 
 
-def container_start():
+def container_start() -> None:
     while get_filesystemd_state() == "activating":
         shutdown.wait(1)
 
@@ -41,7 +41,7 @@ def container_start():
     logger.info("Started subsystem.")
 
 
-def container_stop():
+def container_stop() -> None:
     logger.info("Stopping subsystem...")
 
     logger.info("(1/2) Stopping container.")

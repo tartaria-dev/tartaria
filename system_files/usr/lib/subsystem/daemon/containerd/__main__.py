@@ -5,7 +5,7 @@ import os
 import sys
 
 from shared.classes import ShutdownRequested
-from shared.utils import install_shutdown_handler, notify, shutdown
+from shared.utils import install_shutdown_handler, logging_config, notify, shutdown
 
 from .main_mgmt import container_start, container_stop
 from .main_monitor import container_monitor
@@ -13,9 +13,9 @@ from .main_monitor import container_monitor
 logger = logging.getLogger("containerd(main)")
 
 
-def attempt_shutdown(exit_code: int = 0):
+def attempt_shutdown(exit_code: int = 0) -> None:
     notify("--status", "Stopping...")
-    logger.info("=== Shutting down. ===")
+    logger.info("=== Shutting down... ===")
 
     try:
         container_stop()
@@ -24,13 +24,13 @@ def attempt_shutdown(exit_code: int = 0):
         exit_code = 1
 
     notify("--status", "Stopped.")
+    logger.info("=== Shutted down. ===")
+
     sys.exit(exit_code)
 
 
-def main():
-    logging.basicConfig(
-        level=logging.INFO, format="[%(levelname).4s] %(name)s: %(message)s"
-    )
+def main() -> None:
+    logging_config()
 
     if os.geteuid() == 0:
         logger.critical("Please do not run this as an administrator.")
@@ -43,7 +43,7 @@ def main():
     install_shutdown_handler(shutdown)
 
     notify("--status", "Starting...")
-    logger.info("=== Starting up. ===")
+    logger.info("=== Starting up... ===")
 
     try:
         container_start()
@@ -55,6 +55,7 @@ def main():
         attempt_shutdown(1)
 
     notify("--ready", "--status", "Subsystem is running.")
+    logger.info("=== Started up. ===")
 
     try:
         container_monitor()

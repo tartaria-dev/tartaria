@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-only
 
+from pathlib import Path
 
-def dir_isactive(directory):
+
+def dir_isactive(directory: Path) -> bool:
     with open("/proc/self/mountinfo") as file:
         for line in file:
             fields = line.split()
@@ -12,7 +14,7 @@ def dir_isactive(directory):
     return False
 
 
-def usr_get_subids(user, file):
+def usr_get_subids(user: str, file: Path) -> tuple[int, int] | None:
     with open(file) as f:
         for line in f:
             if not line.strip():

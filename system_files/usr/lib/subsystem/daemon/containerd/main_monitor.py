@@ -8,10 +8,12 @@ from shared.utils import check_shutdown_state, run, shutdown
 from .ctr_cmd import container_cmd
 from .ctr_utils import user_hash
 
-logger = logging.getLogger("containerd(monitor)")
+logger = logging.getLogger("containerd(main_monitor)")
 
 
-def container_monitor():
+def container_monitor() -> None:
+    logger.info("Container process supervisor established.")
+    
     while not shutdown.is_set():
         proc = subprocess.Popen(
             ["podman", "wait", f"subsystem-{user_hash}"],

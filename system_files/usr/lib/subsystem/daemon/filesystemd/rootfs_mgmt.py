@@ -22,10 +22,10 @@ from .rootfs_steps import (
 )
 
 operational_users: set[str] = set()
-logger = logging.getLogger("filesystemd(rfs-mgmt)")
+logger = logging.getLogger("filesystemd(rootfs_mgmt)")
 
 
-def rootfs_mount(user):
+def rootfs_mount(user: str) -> None:
     user_hash = usr_calchash(user)
     user_dir = RW_LIB_DIR / user_hash
 
@@ -38,11 +38,10 @@ def rootfs_mount(user):
 
     logger.info("Mounting rootfs for user %s...", user)
 
-    suid = usr_get_subids(user, "/etc/subuid")
-    sgid = usr_get_subids(user, "/etc/subgid")
+    suid = usr_get_subids(user, Path("/etc/subuid"))
+    sgid = usr_get_subids(user, Path("/etc/subgid"))
 
     if suid is None or sgid is None:
-        logger.error("User %s has improperly configured subuids and/or subgids.", user)
         raise ValueError("target user has improper subuid/subgid config")
 
     suid_start, suid_range = suid
@@ -67,7 +66,7 @@ def rootfs_mount(user):
     logger.info("Successfully mounted rootfs for user %s.", user)
 
 
-def rootfs_unmount(user):
+def rootfs_unmount(user: str) -> None:
     user_hash = usr_calchash(user)
     user_dir = RW_LIB_DIR / user_hash
 
@@ -90,9 +89,11 @@ def rootfs_unmount(user):
     logger.info("Successfully unmounted rootfs for user %s.", user)
 
 
-def rootfs_clean_all():
+def rootfs_clean_all() -> None:
     active_udirs = set()
     all_udirs = list(RW_LIB_DIR.glob("*"))
+
+    logger.info("Cleaning root filesystems...")
 
     for entry in pwd.getpwall():
         if entry.pw_uid >= 1000 and entry.pw_uid != 65534:
@@ -105,10 +106,16 @@ def rootfs_clean_all():
             except Exception:
                 logger.exception("Failed to clean %s.", directory)
 
+    logger.info("Cleaned root filesystems.")
 
-def rootfs_unmount_all():
+
+def rootfs_unmount_all() -> None:
+    logger.info("Unmounting root filesystems...")
+    
     for user in list(operational_users):
         try:
             rootfs_unmount(user)
         except Exception:
-            logger.exception("Unmount operation failed for %s", user)
+            logger.exception("Unmount operation failed for %s.", user)
+
+    logger.info("Unmounted root filesystems.")

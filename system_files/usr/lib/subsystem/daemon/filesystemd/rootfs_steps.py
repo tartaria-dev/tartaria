@@ -10,10 +10,10 @@ from .main_constants import RO_LIB_DIR, child_dirs, parent_dirs
 from .mount_cmds import mount_erofs, mount_idbind_fuse, mount_idbind_norm, mount_overlay
 from .mount_utils import dir_isactive
 
-logger = logging.getLogger("filesystemd(rfs-steps)")
+logger = logging.getLogger("filesystemd(rootfs_steps)")
 
 
-def mount_step_base(user_dir, suid_start, sgid_start, *_):
+def mount_step_base(user_dir: Path, suid_start: int, sgid_start: int, *_: int) -> None:
     logger.info("(1/3) Preparing base rootfs directories.")
 
     if user_dir.is_dir():
@@ -51,7 +51,9 @@ def mount_step_base(user_dir, suid_start, sgid_start, *_):
     run(["mount", "-o", "remount,bind,ro", base_dir])
 
 
-def mount_step_lower(user_dir: Path, suid_start, sgid_start, suid_range, sgid_range):
+def mount_step_lower(
+    user_dir: Path, suid_start: int, sgid_start: int, suid_range: int, sgid_range: int
+) -> None:
     logger.info("(2/3) Mounting lower rootfs directories.")
 
     mount_overlay(
@@ -105,7 +107,7 @@ def mount_step_lower(user_dir: Path, suid_start, sgid_start, suid_range, sgid_ra
         )
 
 
-def mount_step_upper(user_dir, *_):
+def mount_step_upper(user_dir: Path, *_: int) -> None:
     logger.info("(3/3) Mounting upper rootfs directories.")
 
     for directory in ("etc", "var", "srv", "opt", "usr", "lib", "lib64", "bin", "sbin"):
@@ -117,17 +119,17 @@ def mount_step_upper(user_dir, *_):
         )
 
 
-def unmount_step_recurse(user_dir, *_):
+def unmount_step_recurse(user_dir: Path, *_: str) -> None:
     logger.info("(1/2) Unmounting rootfs directories.")
 
     for directory in parent_dirs:
         try:
             run(["umount", user_dir / directory], check=False, timeout=15)
         except (CommandError, OSError) as err:
-            logger.warning("Unmount failed/timeout reached: %s", err)
+            logger.warning("Failed to unmount directory %s.", err)
 
 
-def unmount_step_clean(user_dir, user):
+def unmount_step_clean(user_dir: Path, *_: str) -> None:
     logger.info("(2/2) Cleaning rootfs directories.")
 
     if dir_isactive(user_dir):

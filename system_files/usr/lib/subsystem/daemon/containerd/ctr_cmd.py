@@ -7,7 +7,7 @@ import socket
 from shared.utils import check_shutdown_state, run, shutdown
 
 
-def container_cmd(user_hash):
+def container_cmd(user_hash: str) -> None:
     if (
         run(
             ["podman", "container", "exists", f"subsystem-{user_hash}"], check=False

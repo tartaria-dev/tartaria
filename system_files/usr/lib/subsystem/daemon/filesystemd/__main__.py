@@ -6,18 +6,16 @@ import socketserver
 import threading
 from pathlib import Path
 
-from shared.utils import install_shutdown_handler, notify, shutdown
+from shared.utils import install_shutdown_handler, logging_config, notify, shutdown
 
 from .main_handler import RequestHandler
 from .rootfs_mgmt import rootfs_clean_all, rootfs_unmount_all
 
-logger = logging.getLogger("subsystem-filesystemd")
+logger = logging.getLogger("filesystemd(main)")
 
 
-def main():
-    logging.basicConfig(
-        level=logging.INFO, format="[%(levelname).4s] %(name)s: %(message)s"
-    )
+def main() -> None:
+    logging_config()
 
     if os.geteuid() != 0:
         logger.critical("Please run this as an administrator.")
@@ -31,20 +29,21 @@ def main():
     socket_path = Path(runtime_dir) / "fsrequests.sock"
 
     notify("--status", "Starting...")
-    logger.info("=== Starting up. ===")
+    logger.info("=== Starting up... ===")
 
     try:
         rootfs_clean_all()
     except Exception:
-        logger.exception("Failed to clean rootfs directories, errors may occur.")
+        logger.exception("Failed to clean rootfs directories, errors may occur in the future.")
 
     socket_path.unlink(missing_ok=True)
     server = socketserver.UnixStreamServer(str(socket_path), RequestHandler)
     os.chmod(socket_path, 0o666)
 
     notify("--ready", "--status", "Monitoring for requests.")
+    logger.info("=== Started up. ===")
 
-    def stop_server():
+    def stop_server() -> None:
         threading.Thread(target=server.shutdown).start()
 
     install_shutdown_handler(shutdown, stop_server)
@@ -54,7 +53,7 @@ def main():
             server.serve_forever()
     finally:
         notify("--status", "Stopping...")
-        logger.info("=== Shutting down. ===")
+        logger.info("=== Shutting down... ===")
 
         socket_path.unlink(missing_ok=True)
 
@@ -62,17 +61,18 @@ def main():
             rootfs_unmount_all()
         except Exception:
             logger.exception(
-                "Failed to unmount rootfs directories, manual intervention is required."
+                "Failed to unmount rootfs directories, errors may occur in the future."
             )
 
         try:
             rootfs_clean_all()
         except Exception:
             logger.exception(
-                "Failed to clean rootfs directories, manual intervention is required."
+                "Failed to clean rootfs directories, errors may occur in the future."
             )
 
         notify("--status", "Stopped.")
+        logger.info("=== Shutted down. ===")
 
 
 if __name__ == "__main__":
