@@ -111,7 +111,7 @@ def rootfs_clean_all() -> None:
 
 def rootfs_unmount_all() -> None:
     logger.info("Unmounting root filesystems...")
-    
+
     for user in list(operational_users):
         try:
             rootfs_unmount(user)

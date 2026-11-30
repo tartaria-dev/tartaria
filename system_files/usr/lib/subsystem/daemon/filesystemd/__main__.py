@@ -34,7 +34,9 @@ def main() -> None:
     try:
         rootfs_clean_all()
     except Exception:
-        logger.exception("Failed to clean rootfs directories, errors may occur in the future.")
+        logger.exception(
+            "Failed to clean rootfs directories, errors may occur in the future."
+        )
 
     socket_path.unlink(missing_ok=True)
     server = socketserver.UnixStreamServer(str(socket_path), RequestHandler)

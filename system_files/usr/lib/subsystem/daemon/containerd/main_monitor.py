@@ -13,7 +13,7 @@ logger = logging.getLogger("containerd(main_monitor)")
 
 def container_monitor() -> None:
     logger.info("Container process supervisor established.")
-    
+
     while not shutdown.is_set():
         proc = subprocess.Popen(
             ["podman", "wait", f"subsystem-{user_hash}"],
