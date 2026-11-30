@@ -1,7 +1,7 @@
 [Unit]
 Description=Subsystem Filesystem Management
 RequiresMountsFor=/var
-Before=systemd-user-sessions.service user.slice
+Before=systemd-user-sessions.service
 ConditionKernelCommandLine=!rd.live.image
 StartLimitIntervalSec=60
 StartLimitBurst=5
@@ -13,8 +13,9 @@ KillSignal=SIGTERM
 KillMode=mixed
 TimeoutStopSec=120
 RuntimeDirectory=subsystem-filesystemd
-RuntimeDirectoryMode=755
+RuntimeDirectoryMode=0755
 StateDirectory=subsystem
+StateDirectoryMode=0700
 Environment=PYTHONPATH=/usr/lib/subsystem/daemon
 ExecStart=/usr/bin/python3 -m filesystemd
 Restart=on-failure
