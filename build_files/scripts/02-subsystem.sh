@@ -14,7 +14,7 @@ subsys_prep() {
     rm -f /etc/os-release
     ln -sT /usr/lib/os-release /etc/os-release
 
-    sed -i "s/placeholder_name/Tartaria v3.0.0 Hades/g" /usr/lib/os-release
+    sed -i "s/placeholder_name/Tartaria v3.1.0 Hephaestus/g" /usr/lib/os-release
     sed -i "s/placeholder_date/$(date +%F.%H%M%S%N)/g" /usr/lib/os-release
     sed -i "s/placeholder_id/$IMAGE_VARIANT/g" /usr/lib/os-release
 }
