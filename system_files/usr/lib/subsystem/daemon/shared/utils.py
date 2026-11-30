@@ -5,7 +5,7 @@ import logging
 import signal
 import subprocess
 import threading
-from _collections_abc import Callable, Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from types import FrameType
 

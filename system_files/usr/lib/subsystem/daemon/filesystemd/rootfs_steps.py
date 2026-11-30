@@ -42,6 +42,8 @@ def mount_step_base(user_dir: Path, suid_start: int, sgid_start: int, *_: int) -
         (user_dir / directory).mkdir(parents=True, exist_ok=True)
 
     os.chown(user_dir, suid_start, sgid_start)
+    os.chmod(user_dir, 0o700)
+
     for path in user_dir.rglob("*"):
         os.chown(path, suid_start, sgid_start, follow_symlinks=False)
 
