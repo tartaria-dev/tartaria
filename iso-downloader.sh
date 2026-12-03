@@ -97,6 +97,13 @@ dl_pulliso() {
     echo "[2/2] Downloading ${name} ISO."
     echo "[-i-] Please do not interrupt the download process. This may take a while."
 
+    trap 'dl_clean && echo -e "\n[!!!] ISO did not pass verification. Report this issue immediately."' ERR
+
+    podman run -it --rm ghcr.io/sigstore/cosign/cosign:v3.1.3 verify \
+      "ghcr.io/tartaria-dev/tartaria-iso:${tag}" \
+      --certificate-identity="https://github.com/tartaria-dev/tartaria/.github/workflows/iso-build.yml@refs/heads/stable" \
+      --certificate-oidc-issuer="https://token.actions.githubusercontent.com" >/dev/null
+
     trap 'dl_clean && echo "\n[!!!] ISO failed to download. Check your connection and re-run this script."' ERR
 
     podman run -it --rm -v "$HOME"/Downloads/tartaria-iso:/workspace ghcr.io/oras-project/oras:v1.3.4 \

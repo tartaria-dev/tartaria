@@ -73,8 +73,9 @@ jobs:
           layers: true
           squash: false
           build-args: |
+            IMAGE_CHANNEL=${{ env.DEFAULT_TAG }}
             IMAGE_FLAVOR=${{ matrix.IMAGE_FLAVOR }}
-            IMAGE_VARIANT=stable-${{ matrix.IMAGE_FLAVOR }}
+            IMAGE_VARIANT=${{ env.DEFAULT_TAG }}-${{ matrix.IMAGE_FLAVOR }}
           oci: true
 
       - name: Build split image
@@ -93,8 +94,9 @@ jobs:
           layers: true
           squash: false
           build-args: |
+            IMAGE_CHANNEL=${{ env.DEFAULT_TAG }}
             IMAGE_FLAVOR=${{ matrix.IMAGE_FLAVOR }}
-            IMAGE_VARIANT=stable-${{ matrix.IMAGE_FLAVOR }}
+            IMAGE_VARIANT=${{ env.DEFAULT_TAG }}-${{ matrix.IMAGE_FLAVOR }}
           oci: true
 
       - name: Build rechunked image
@@ -113,8 +115,9 @@ jobs:
           tags: ${{ github.run_id }}
           layers: true
           build-args: |
+            IMAGE_CHANNEL=${{ env.DEFAULT_TAG }}
             IMAGE_FLAVOR=${{ matrix.IMAGE_FLAVOR }}
-            IMAGE_VARIANT=stable-${{ matrix.IMAGE_FLAVOR }}
+            IMAGE_VARIANT=${{ env.DEFAULT_TAG }}-${{ matrix.IMAGE_FLAVOR }}
           oci: true
 
       - name: Build final image
@@ -197,8 +200,9 @@ jobs:
           layers: true
           squash: false
           build-args: |
+            IMAGE_CHANNEL=${{ env.DEFAULT_TAG }}
             IMAGE_FLAVOR=${{ matrix.IMAGE_FLAVOR }}
-            IMAGE_VARIANT=stable-${{ matrix.IMAGE_FLAVOR }}
+            IMAGE_VARIANT=${{ env.DEFAULT_TAG }}-${{ matrix.IMAGE_FLAVOR }}
           oci: true
 
       - name: Publish build
