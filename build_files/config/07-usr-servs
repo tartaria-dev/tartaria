@@ -7,7 +7,7 @@ enable pipewire.socket
 enable pipewire-pulse.socket
 enable refresh-font-cache.service
 enable speech-dispatcher.socket
-enable subsystem-containerd.service
+enable cshell-containerd.service
 enable udiskie.service
 enable wireplumber.service
 enable wl-clip-persist.service

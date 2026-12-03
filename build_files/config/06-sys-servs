@@ -21,7 +21,7 @@ enable refresh-font-cache.service
 enable root.mount
 enable scx_loader.service
 enable srv.mount
-enable subsystem-filesystemd.service
+enable cshell-filesystemd.service
 enable sync-greeter-configs.service
 enable systemd-resolved.service
 enable systemd-resolved-monitor.socket
