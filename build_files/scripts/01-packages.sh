@@ -74,8 +74,6 @@ main() {
     aurpkgs_setup
     aurpkgs_install
 
-    systemd-sysusers
-
     script_cleanup
 
     echo "::endgroup::"
