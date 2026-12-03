@@ -85,8 +85,8 @@ config_tooling() {
 
     glib-compile-schemas /usr/share/glib-2.0/schemas
 
-    retry wget -q https://github.com/1player/host-spawn/releases/download/v1.6.2/host-spawn-x86_64 -O /usr/lib/subsystem/bin/host-spawn
-    chmod +x /usr/lib/subsystem/bin/host-spawn
+    retry wget -q https://github.com/1player/host-spawn/releases/download/v1.6.2/host-spawn-x86_64 -O /usr/lib/cshell/utils/host-spawn
+    chmod +x /usr/lib/cshell/utils/host-spawn
 }
 
 config_secboot() {
