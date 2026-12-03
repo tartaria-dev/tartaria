@@ -70,13 +70,6 @@ config_dsession() {
 
     install -d /etc/niri/
     ln -sT /usr/share/tartaria/cherries/dot_config/niri/config.kdl /etc/niri/config.kdl
-    
-    if [[ "$IMAGE_FLAVOR" == *maraska || "$IMAGE_FLAVOR" == *berbere ]]; then
-        cp -r /usr/share/greeter-defaults/noctalia/config.toml /etc/greetd/
-        cp -a /usr/share/greeter-defaults/noctalia/sync.toml /var/lib/noctalia-greeter/
-    elif [[ "$IMAGE_FLAVOR" == *saffron || "$IMAGE_FLAVOR" == *amchoor ]]; then
-        cp -a /usr/share/greeter-defaults/duxshell/config.toml /etc/greetd/
-    fi
 }
 
 config_tooling() {
