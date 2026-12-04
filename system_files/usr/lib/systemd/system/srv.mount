@@ -1,6 +1,7 @@
 [Unit]
 Description=Bind mount for /srv
 DefaultDependencies=no
+ConditionPathIsSymbolicLink=!/srv
 After=-.mount var.mount
 Before=local-fs.target
 
