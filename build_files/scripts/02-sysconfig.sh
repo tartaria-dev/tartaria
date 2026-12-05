@@ -20,7 +20,7 @@ config_system() {
     sed -i 's|^HOME=.*|HOME=/var/home|g' "/etc/default/useradd"
     sed -i 's|/var/cache/fontconfig|/usr/lib/fontconfig/cache|g' /etc/fonts/fonts.conf
     
-    pacman -Rns --noconfirm cmake extra-cmake-modules mkosi
+    pacman -Rns --noconfirm cmake extra-cmake-modules
     find /etc/ -name "*.pacnew" -type f -delete
 
     mkdir -p /usr/lib/fontconfig/cache
@@ -35,10 +35,10 @@ config_system() {
 
 config_services() {
     mkdir -p /usr/lib/systemd/system-preset
-    cp /config/06-sys-servs /usr/lib/systemd/system-preset/00-tartaria.preset
+    cp /config/04-sys-servs /usr/lib/systemd/system-preset/00-tartaria.preset
 
     mkdir -p /usr/lib/systemd/user-preset
-    cp /config/07-usr-servs /usr/lib/systemd/user-preset/00-tartaria.preset
+    cp /config/05-usr-servs /usr/lib/systemd/user-preset/00-tartaria.preset
 
     systemctl preset-all
     systemctl --global preset-all
@@ -49,6 +49,14 @@ config_services() {
 }
 
 config_branding() {
+    rm -f /etc/os-release
+
+    ln -sT /usr/lib/os-release /etc/os-release
+
+    sed -i "s/placeholder_name/Tartaria v3.1.0 Hephaestus/g" /usr/lib/os-release
+    sed -i "s/placeholder_date/$(date +%F.%H%M%S%N)/g" /usr/lib/os-release
+    sed -i "s/placeholder_id/$IMAGE_VARIANT/g" /usr/lib/os-release
+    
     plymouth-set-default-theme tartaria
 
     cp "/usr/share/tartaria/faces/face-$(shuf -i 1-10 -n 1).png" /usr/share/tartaria/faces/default-face.png
