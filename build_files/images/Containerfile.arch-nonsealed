@@ -18,7 +18,6 @@ RUN --mount=type=bind,src=build_files/scripts,dst=/build \
     --mount=type=tmpfs,dst=/tmp \
     bash /build/00-setup.sh && \
     bash /build/01-packages.sh && \
-    bash /build/02-subsystem.sh && \
     bash /build/02-sysconfig.sh && \
     bash /build/03-finalize.sh
 
