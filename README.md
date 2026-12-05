@@ -63,7 +63,7 @@ ISO installation is **highly experimental**. Install with caution and an expecta
 Run the following in a Linux terminal and go through the selection/download process:
 
 ```
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/tartaria-dev/tartaria/refs/heads/live/iso-downloader.sh)"
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/tartaria-dev/tartaria/refs/heads/stable/iso-downloader.sh)"
 ```
 
 On first boot, you will see a prompt for enrolling the secureboot key; the password is `tartaria`.
