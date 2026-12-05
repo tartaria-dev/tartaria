@@ -20,7 +20,7 @@ config_system() {
     sed -i 's|^HOME=.*|HOME=/var/home|g' "/etc/default/useradd"
     sed -i 's|/var/cache/fontconfig|/usr/lib/fontconfig/cache|g' /etc/fonts/fonts.conf
     
-    pacman -Rns --noconfirm cmake extra-cmake-modules mkosi
+    pacman -Rns --noconfirm cmake extra-cmake-modules
     find /etc/ -name "*.pacnew" -type f -delete
 
     mkdir -p /usr/lib/fontconfig/cache
@@ -35,10 +35,10 @@ config_system() {
 
 config_services() {
     mkdir -p /usr/lib/systemd/system-preset
-    cp /config/06-sys-servs /usr/lib/systemd/system-preset/00-tartaria.preset
+    cp /config/04-sys-servs /usr/lib/systemd/system-preset/00-tartaria.preset
 
     mkdir -p /usr/lib/systemd/user-preset
-    cp /config/07-usr-servs /usr/lib/systemd/user-preset/00-tartaria.preset
+    cp /config/05-usr-servs /usr/lib/systemd/user-preset/00-tartaria.preset
 
     systemctl preset-all
     systemctl --global preset-all
@@ -49,6 +49,14 @@ config_services() {
 }
 
 config_branding() {
+    rm -f /etc/os-release
+
+    ln -sT /usr/lib/os-release /etc/os-release
+
+    sed -i "s/placeholder_name/Tartaria v3.1.0 Hephaestus/g" /usr/lib/os-release
+    sed -i "s/placeholder_date/$(date +%F.%H%M%S%N)/g" /usr/lib/os-release
+    sed -i "s/placeholder_id/$IMAGE_VARIANT/g" /usr/lib/os-release
+    
     plymouth-set-default-theme tartaria
 
     cp "/usr/share/tartaria/faces/face-$(shuf -i 1-10 -n 1).png" /usr/share/tartaria/faces/default-face.png
@@ -70,13 +78,6 @@ config_dsession() {
 
     install -d /etc/niri/
     ln -sT /usr/share/tartaria/cherries/dot_config/niri/config.kdl /etc/niri/config.kdl
-    
-    if [[ "$IMAGE_FLAVOR" == *maraska || "$IMAGE_FLAVOR" == *berbere ]]; then
-        cp -r /usr/share/greeter-defaults/noctalia/config.toml /etc/greetd/
-        cp -a /usr/share/greeter-defaults/noctalia/sync.toml /var/lib/noctalia-greeter/
-    elif [[ "$IMAGE_FLAVOR" == *saffron || "$IMAGE_FLAVOR" == *amchoor ]]; then
-        cp -a /usr/share/greeter-defaults/duxshell/config.toml /etc/greetd/
-    fi
 }
 
 config_tooling() {
@@ -85,8 +86,8 @@ config_tooling() {
 
     glib-compile-schemas /usr/share/glib-2.0/schemas
 
-    retry wget -q https://github.com/1player/host-spawn/releases/download/v1.6.2/host-spawn-x86_64 -O /usr/lib/subsystem/bin/host-spawn
-    chmod +x /usr/lib/subsystem/bin/host-spawn
+    retry wget -q https://github.com/1player/host-spawn/releases/download/v1.6.2/host-spawn-x86_64 -O /usr/lib/cshell/utils/host-spawn
+    chmod +x /usr/lib/cshell/utils/host-spawn
 }
 
 config_secboot() {

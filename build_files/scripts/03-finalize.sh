@@ -18,11 +18,25 @@ final_geninit() {
 final_sortrfs() {
     ## arrange filesystem for bootc and image-based systems,
     ## see https://bootc-dev.github.io/bootc/filesystem.html
+
+    local dir
     
     rm -rf /{boot,home,root,srv,mnt,var,opt,output}
     rm -rf /usr/lib/sysimage/{log,cache/pacman/pkg}
 
-    mkdir -p /sysroot /boot /usr/lib/ostree /var /home /root /opt /mnt /srv
+    mkdir -p /sysroot /boot /usr/lib/ostree /var
+
+    for dir in /{home,root,opt,mnt,srv}; do
+        if [[ "$IMAGE_FLAVOR" == *berbere || "$IMAGE_FLAVOR" == *amchoor ]]; then
+            if [[ $dir == /root ]]; then
+                ln -sT "var${dir}home" "$dir"
+            else
+                ln -sT "var$dir" "$dir"
+            fi
+        else
+            mkdir -p "$dir"
+        fi
+    done
 
     ln -sT sysroot/ostree /ostree
 }

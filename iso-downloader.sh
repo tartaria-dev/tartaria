@@ -83,12 +83,11 @@ dl_initvars() {
 dl_prepare() {
     echo "[1/2] Preparing."
 
-    trap 'dl_clean && echo -e "\n[!!!] Something went wrong during preperation. Please re-run this script."' ERR
+    trap 'dl_clean && echo -e "\n[!!!] Something went wrong during preparation. Please re-run this script."' ERR
 
     rm -rf "$HOME"/Downloads/tartaria-iso
     mkdir -p "$HOME"/Downloads/tartaria-iso
 
-    podman pull ghcr.io/sigstore/cosign/cosign:v3.1.3
     podman pull ghcr.io/oras-project/oras:v1.3.4
 
     clear
@@ -102,7 +101,7 @@ dl_pulliso() {
 
     podman run -it --rm ghcr.io/sigstore/cosign/cosign:v3.1.3 verify \
       "ghcr.io/tartaria-dev/tartaria-iso:${tag}" \
-      --certificate-identity="https://github.com/tartaria-dev/tartaria/.github/workflows/build-iso.yml@refs/heads/live" \
+      --certificate-identity="https://github.com/tartaria-dev/tartaria/.github/workflows/iso-build.yml@refs/heads/stable" \
       --certificate-oidc-issuer="https://token.actions.githubusercontent.com" >/dev/null
 
     trap 'dl_clean && echo "\n[!!!] ISO failed to download. Check your connection and re-run this script."' ERR
@@ -119,7 +118,6 @@ dl_pulliso() {
 }
 
 dl_clean() {
-    podman rmi -fi ghcr.io/sigstore/cosign/cosign:v3.1.3
     podman rmi -fi ghcr.io/oras-project/oras:v1.3.4
 
     trap - ERR

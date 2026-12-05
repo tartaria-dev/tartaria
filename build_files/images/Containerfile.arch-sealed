@@ -1,23 +1,26 @@
-FROM archlinux:latest AS base
+ARG IMAGE_CHANNEL
 
-COPY system_files /
-COPY --from=ghcr.io/ublue-os/brew:latest /system_files /
+FROM ghcr.io/tartaria-dev/cshell:${IMAGE_CHANNEL} AS src
+
+COPY /system_files/ /system_files/
+COPY --from=ghcr.io/ublue-os/brew:latest /system_files/ /system_files/
+
+FROM archlinux:latest AS base
 
 ARG IMAGE_FLAVOR
 ARG IMAGE_VARIANT
 
+COPY --from=src /system_files/ /
+
 RUN --mount=type=bind,src=build_files/scripts,dst=/build \
     --mount=type=bind,src=build_files/config,dst=/config \
-    --mount=type=bind,src=build_files/config/04-mkosi-bld,dst=/mkosi/mkosi.conf \
-    --mount=type=bind,src=build_files/config/05-mkosi-ext,dst=/mkosi/mkosi.postinst.chroot \
     --mount=type=bind,from=ghcr.io/tartaria-dev/cherries:latest,src=/,dst=/cherries \
     --mount=type=secret,id=secureboot_cert,required=true \
     --mount=type=tmpfs,dst=/tmp \
     bash /build/00-setup.sh && \
     bash /build/01-packages.sh && \
-    bash /build/02-subsystem.sh && \
-    bash /build/03-sysconfig.sh && \
-    bash /build/04-finalize.sh
+    bash /build/02-sysconfig.sh && \
+    bash /build/03-finalize.sh
 
 RUN rm -rf /tmp/* /tmp/.* /run/* && \
     bootc container lint

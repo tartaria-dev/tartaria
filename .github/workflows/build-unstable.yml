@@ -95,8 +95,9 @@ jobs:
           layers: true
           squash: false
           build-args: |
+            IMAGE_CHANNEL=${{ env.DEFAULT_TAG }}
             IMAGE_FLAVOR=${{ matrix.IMAGE_FLAVOR }}
-            IMAGE_VARIANT=unstable-${{ matrix.IMAGE_FLAVOR }}
+            IMAGE_VARIANT=${{ env.DEFAULT_TAG }}-${{ matrix.IMAGE_FLAVOR }}
           oci: true
 
       - name: Build split image
@@ -115,8 +116,9 @@ jobs:
           layers: true
           squash: false
           build-args: |
+            IMAGE_CHANNEL=${{ env.DEFAULT_TAG }}
             IMAGE_FLAVOR=${{ matrix.IMAGE_FLAVOR }}
-            IMAGE_VARIANT=unstable-${{ matrix.IMAGE_FLAVOR }}
+            IMAGE_VARIANT=${{ env.DEFAULT_TAG }}-${{ matrix.IMAGE_FLAVOR }}
           oci: true
 
       - name: Build rechunked image
@@ -135,8 +137,9 @@ jobs:
           tags: ${{ github.run_id }}
           layers: true
           build-args: |
+            IMAGE_CHANNEL=${{ env.DEFAULT_TAG }}
             IMAGE_FLAVOR=${{ matrix.IMAGE_FLAVOR }}
-            IMAGE_VARIANT=unstable-${{ matrix.IMAGE_FLAVOR }}
+            IMAGE_VARIANT=${{ env.DEFAULT_TAG }}-${{ matrix.IMAGE_FLAVOR }}
           oci: true
 
       - name: Build final image
@@ -171,7 +174,7 @@ jobs:
   build_push_nonsealed:
     name: Build Tartaria (nonsealed) (unstable-${{ matrix.IMAGE_FLAVOR }})
     runs-on: ubuntu-26.04
-    timeout-minutes: 90
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -218,8 +221,9 @@ jobs:
           layers: true
           squash: false
           build-args: |
+            IMAGE_CHANNEL=${{ env.DEFAULT_TAG }}
             IMAGE_FLAVOR=${{ matrix.IMAGE_FLAVOR }}
-            IMAGE_VARIANT=unstable-${{ matrix.IMAGE_FLAVOR }}
+            IMAGE_VARIANT=${{ env.DEFAULT_TAG }}-${{ matrix.IMAGE_FLAVOR }}
           oci: true
 
       - name: Publish build
