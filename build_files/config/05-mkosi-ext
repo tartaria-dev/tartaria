@@ -1,7 +1,0 @@
-#!/usr/bin/env bash
-# SPDX-License-Identifier: GPL-3.0-only
-
-set -ouex pipefail
-
-# disable pacman sandboxing
-sed -i 's/^#DisableSandbox/DisableSandbox/' /etc/pacman.conf

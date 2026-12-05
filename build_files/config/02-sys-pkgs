@@ -59,7 +59,6 @@ erofs-utils
 exfatprogs
 f2fs-tools
 jfsutils
-mkosi
 mtools
 nilfs-utils
 ntfs-3g
@@ -100,6 +99,7 @@ xwayland-satellite
 alsa-firmware
 linux-firmware-intel
 pipewire
+pipewire-alsa
 pipewire-audio
 pipewire-ffado
 pipewire-libcamera

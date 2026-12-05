@@ -1,6 +1,7 @@
 [Unit]
 Description=Bind mount for /root
 DefaultDependencies=no
+ConditionPathIsSymbolicLink=!/root
 After=-.mount var.mount
 Before=local-fs.target
 
