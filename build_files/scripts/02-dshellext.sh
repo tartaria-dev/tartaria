@@ -32,28 +32,20 @@ sysext_pkg_inst() {
 }
 
 sysext_build_comp() {
-    comm -13 /tmp/before <(pacman -Qq | sort) > /tmp/new
-
-    if [[ ! -s /tmp/new ]]; then
-        echo "Nothing got installed."
-        exit 1
-    fi
-
-    xargs -r -a /tmp/new pacman -Qlq | grep -E '^/(usr|opt)/' | grep -v '/$' | sort -u > /tmp/files
     mkdir -p /out/root{,/usr{/share/tartaria/cherries,/lib/extension-release.d}}
 
-    while IFS= read -r f; do
-        if [[ -e $f || -L $f ]]; then
-            printf '%s\0' "${f#/}"
-        fi
-    done < /tmp/files > /tmp/files.null
+    comm -13 /tmp/before <(pacman -Qq | sort) > /tmp/new
+    [[ -s /tmp/new ]] || { echo "Nothing got installed for $1" >&2; exit 1; }
+
+    xargs -r -a /tmp/new pacman -Qlq | grep -E '^/(usr|opt)/' | grep -v '/$' | sort -u > /tmp/files
+    xargs -r -d '\n' -a /tmp/files stat --printf '%n\0' -- 2>/dev/null | sed -z 's|^/||' > /tmp/files.null || true
 
     tar -C / --null --no-recursion -T /tmp/files.null -cf - | tar -C /out/root -xpf -
 
     cp -R "/cherries/$1"/* /out/root/usr/share/tartaria/cherries/
     echo "ID=_any" > "/out/root/usr/lib/extension-release.d/extension-release.$1"
 
-    mkfs.erofs -zzstd,19 -C 65536 -E all-fragments,dedupe,fragdedupe=inode -L "sysext-$1" "/out/${1}.raw" /out/root
+    mkfs.erofs -zzstd,19 -C 65536 -E all-fragments,dedupe,fragdedupe=inode -L "sysext-$1" "/out/${1}.raw" /out/root >/dev/null
 }
 
 ### main logic
