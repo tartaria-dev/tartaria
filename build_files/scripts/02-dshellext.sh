@@ -51,10 +51,14 @@ sysext_build_comp() {
 ### main logic
 
 main() {
+    echo "::group::=== Build $1 sysext ==="
+    
     sysext_pkg_inst "$1"
     sysext_build_comp "$1"
 
     script_cleanup
+
+    echo "::endgroup::"
 }
 
 main "$1"
