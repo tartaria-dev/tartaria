@@ -27,8 +27,6 @@ sysext_pkg_inst() {
                 cat /output/logs/yay.log
                 exit 1
             fi
-
-            userdel builder
             ;;
     esac
 }
@@ -62,6 +60,8 @@ sysext_build_comp() {
 main() {
     sysext_pkg_inst "$1"
     sysext_build_comp "$1"
+
+    script_cleanup
 }
 
 main "$1"
