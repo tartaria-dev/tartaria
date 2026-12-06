@@ -42,12 +42,13 @@ sysext_build_comp() {
     xargs -r -a /tmp/new pacman -Qlq | grep -E '^/(usr|opt)/' | grep -v '/$' | sort -u > /tmp/files
     mkdir -p /out/root{,/usr{/share/tartaria/cherries,/lib/extension-release.d}}
 
-    xargs -r -a /tmp/new pacman -Qlq | grep -E '^/(etc|var)/' | grep -v '/$' \
-        | sed 's|^|::warning::not in sysext: |' || true # debug, remove later
+    while IFS= read -r f; do
+        if [[ -e $f || -L $f ]]; then
+            printf '%s\0' "${f#/}"
+        fi
+    done < /tmp/files > /tmp/files.null
 
-    sed 's|^/||' /tmp/files | tr '\n' '\0' \
-        | tar -C / --null --no-recursion -T - -cf - \
-        | tar -C /out/root -xpf -
+    tar -C / --null --no-recursion -T /tmp/files.null -cf - | tar -C /out/root -xpf -
 
     cp -R "/cherries/$1"/* /out/root/usr/share/tartaria/cherries/
     echo "ID=_any" > "/out/root/usr/lib/extension-release.d/extension-release.$1"
