@@ -38,4 +38,4 @@ RUN kver=$(ls /kernel) && \
 FROM quay.io/coreos/chunkah AS chunkah
 ARG CHUNKAH_CONFIG_STR
 RUN --mount=from=rechunk-base,src=/,target=/chunkah,ro \
-    chunkah build --skip-special-files --max-layers 128 --prune /ostree --prune /sysroot/ostree --output oci:/src/out
+    chunkah build --skip-special-files --max-layers 128 --prune /sysroot/ostree --output oci:/src/out
