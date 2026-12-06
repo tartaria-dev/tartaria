@@ -13,6 +13,7 @@ config_system() {
     ln -sf /usr/share/zoneinfo/UTC /etc/localtime
 
     ln -sT /usr/lib/systemd/system/getty@.service /usr/lib/systemd/system/autovt@.service
+    ln -sT /usr/share/tartaria/cherries/dot_config/niri/config.kdl /etc/niri/config.kdl
     
     sed -i '/DisableSandboxNetwork/d' /etc/pacman.conf
     sed -i '1s|/usr/bin/tty )|/usr/bin/tty 2>/dev/null )|' /etc/profile.d/gpm.sh
@@ -55,7 +56,7 @@ config_branding() {
 
     sed -i "s/placeholder_name/Tartaria v3.1.0 Hephaestus/g" /usr/lib/os-release
     sed -i "s/placeholder_date/$(date +%F.%H%M%S%N)/g" /usr/lib/os-release
-    sed -i "s/placeholder_id/$IMAGE_VARIANT/g" /usr/lib/os-release
+    sed -i "s/placeholder_id/${IMAGE_CHANNEL}-${IMAGE_EDITION}/g" /usr/lib/os-release
     
     plymouth-set-default-theme tartaria
 
@@ -65,19 +66,6 @@ config_branding() {
     bash ./MacTahoe-icon-theme/install.sh -t grey -n default-icons -d /usr/share/icons
 
     rm -rf MacTahoe-icon-theme
-}
-
-config_dsession() {    
-    mkdir -p /etc/greetd /usr/share/tartaria/cherries
-    
-    if [[ "$IMAGE_FLAVOR" == *maraska || "$IMAGE_FLAVOR" == *berbere ]]; then
-        cp -r /cherries/noctalia/* /usr/share/tartaria/cherries/
-    elif [[ "$IMAGE_FLAVOR" == *saffron || "$IMAGE_FLAVOR" == *amchoor ]]; then
-        cp -r /cherries/duxshell/* /usr/share/tartaria/cherries/
-    fi
-
-    install -d /etc/niri/
-    ln -sT /usr/share/tartaria/cherries/dot_config/niri/config.kdl /etc/niri/config.kdl
 }
 
 config_tooling() {
@@ -91,7 +79,7 @@ config_tooling() {
 }
 
 config_secboot() {
-    if [[ "$IMAGE_VARIANT" == *saffron || "$IMAGE_VARIANT" == *maraska ]]; then
+    if [[ "$IMAGE_EDITION" == "burcombe" || "$IMAGE_EDITION" == "ferrovia" ]]; then
         mkdir -p /usr/share/tartaria/certs
         openssl x509 -in /run/secrets/secureboot_cert -outform DER -out /usr/share/tartaria/certs/secureboot.der
     fi
@@ -100,12 +88,11 @@ config_secboot() {
 ### main logic
 
 main() {
-    echo "::group::===========================> Configure system"
+    echo "::group::=== Configure system ==="
 
     config_system
     config_services
     config_branding
-    config_dsession
     config_tooling
     config_secboot
 

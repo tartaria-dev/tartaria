@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build ISOs for Tartaria (stable-${{ matrix.IMAGE_FLAVOR }})
+    name: Build ISOs for Tartaria (stable-${{ matrix.IMAGE_EDITION }})
     runs-on: ubuntu-26.04
     permissions:
       packages: write
@@ -20,10 +20,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - IMAGE_FLAVOR: arch-maraska
-          - IMAGE_FLAVOR: arch-saffron
-          - IMAGE_FLAVOR: cachy-maraska
-          - IMAGE_FLAVOR: cachy-saffron
+          - IMAGE_EDITION: burcombe
+          - IMAGE_EDITION: ferrovia
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v5
@@ -41,9 +39,9 @@ jobs:
       - name: Build ISO
         uses: tartaria-dev/iso-builder@main
         with:
-          container-image: 'ghcr.io/tartaria-dev/tartaria:stable-${{ matrix.IMAGE_FLAVOR }}'
+          container-image: 'ghcr.io/tartaria-dev/tartaria:stable-${{ matrix.IMAGE_EDITION }}'
           iso-path: './iso'
-          iso-name: 'tartaria-${{ matrix.IMAGE_FLAVOR }}'
+          iso-name: 'tartaria-${{ matrix.IMAGE_EDITION }}'
 
       - name: Install Oras
         uses: oras-project/setup-oras@v2
@@ -55,9 +53,9 @@ jobs:
         uses: Wandalen/wretry.action@v3
         with:
           command: |
-            oras push "${IMAGE_REGISTRY}/tartaria-iso:${{ matrix.IMAGE_FLAVOR }}" \
+            oras push "${IMAGE_REGISTRY}/tartaria-iso:${{ matrix.IMAGE_EDITION }}" \
               --artifact-type application/vnd.tartaria.iso.v1 \
-              "./iso/tartaria-${{ matrix.IMAGE_FLAVOR }}.iso:application/octet-stream"
+              "./iso/tartaria-${{ matrix.IMAGE_EDITION }}.iso:application/octet-stream"
           attempt_limit: 3
           attempt_delay: 2000
 
@@ -67,4 +65,4 @@ jobs:
       - name: Sign ISO
         run: |
           cosign sign --yes \
-            "${IMAGE_REGISTRY}/tartaria-iso:${{ matrix.IMAGE_FLAVOR }}"
+            "${IMAGE_REGISTRY}/tartaria-iso:${{ matrix.IMAGE_EDITION }}"

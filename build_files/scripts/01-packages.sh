@@ -11,18 +11,12 @@ set -ouex pipefail
 syspkgs_setup() {
     mapfile -t packages < <(grep -vE '^[[:space:]]*(#|$)' /config/02-sys-pkgs)
     
-    case "$IMAGE_FLAVOR" in
-        arch-maraska|arch-berbere)
-            packages+=("linux" "noctalia" "noctalia-greeter")
+    case "$IMAGE_EDITION" in
+        burcombe|cryallis)
+            packages+=("linux")
             ;;
-        arch-saffron|arch-amchoor)
-            packages+=("linux" "dux-shell" "dux-gop" "qt6-multimedia")
-            ;;
-        cachy-maraska|cachy-berbere)
-            packages+=("linux-cachyos-bore" "scx-scheds" "scx-manager" "noctalia" "noctalia-greeter")
-            ;;
-        cachy-saffron|cachy-amchoor)
-            packages+=("linux-cachyos-bore" "scx-scheds" "scx-manager" "dux-shell" "dux-gop" "qt6-multimedia")
+        ferrovia|solymari)
+            packages+=("linux-cachyos-bore" "scx-scheds" "scx-manager")
             ;;
     esac
 }
@@ -38,10 +32,6 @@ syspkgs_install() {
 
 aurpkgs_setup() {
     mapfile -t packages < <(grep -vE '^[[:space:]]*(#|$)' /config/03-aur-pkgs)
-
-    if [[ "$IMAGE_FLAVOR" == *saffron || "$IMAGE_FLAVOR" == *amchoor ]]; then
-        packages+=("dux-greeter" "dux-search-bin")
-    fi
     
     useradd -m builder
 
@@ -66,7 +56,7 @@ aurpkgs_install() {
 ### main logic
 
 main() {
-    echo "::group::===========================> Install system packages"
+    echo "::group::=== Install system packages ==="
 
     syspkgs_setup
     syspkgs_install

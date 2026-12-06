@@ -27,7 +27,7 @@ final_sortrfs() {
     mkdir -p /sysroot /boot /usr/lib/ostree /var
 
     for dir in /{home,root,opt,mnt,srv}; do
-        if [[ "$IMAGE_FLAVOR" == *berbere || "$IMAGE_FLAVOR" == *amchoor ]]; then
+        if [[ "$IMAGE_EDITION" == "cryallis" || "$IMAGE_EDITION" == "solymari" ]]; then
             if [[ $dir == /root ]]; then
                 ln -sT "var${dir}home" "$dir"
             else
@@ -44,7 +44,7 @@ final_sortrfs() {
 ### main logic
 
 main() {
-    echo "::group::===========================> Finalize image build"
+    echo "::group::=== Finalize image build ==="
 
     final_geninit
     final_sortrfs
