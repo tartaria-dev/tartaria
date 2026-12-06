@@ -12,10 +12,10 @@ syspkgs_setup() {
     mapfile -t packages < <(grep -vE '^[[:space:]]*(#|$)' /config/02-sys-pkgs)
     
     case "$IMAGE_EDITION" in
-        burcombe|cryallis)
+        burcombe|crysmawe)
             packages+=("linux")
             ;;
-        ferrovia|solymari)
+        reverchon|verachocq)
             packages+=("linux-cachyos-bore" "scx-scheds" "scx-manager")
             ;;
     esac

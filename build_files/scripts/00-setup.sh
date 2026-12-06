@@ -23,7 +23,7 @@ setup_pacdirs() {
 
     sed -i -e "/= *\/var/ s/^#//" -e "s@= */var@= /usr/lib/sysimage@g" -e "/DownloadUser/d" /etc/pacman.conf
 
-    if [[ "$IMAGE_EDITION" == "ferrovia" || "$IMAGE_EDITION" == "solymari" ]]; then
+    if [[ "$IMAGE_EDITION" == "reverchon" || "$IMAGE_EDITION" == "verachocq" ]]; then
         sed -i '/^\[options\]/a DisableSandboxNetwork' /etc/pacman.conf
     fi
 }
@@ -31,7 +31,7 @@ setup_pacdirs() {
 setup_packeys() {
     pacman-key --init
 
-    if [[ "$IMAGE_EDITION" == "ferrovia" || "$IMAGE_EDITION" == "solymari" ]]; then
+    if [[ "$IMAGE_EDITION" == "reverchon" || "$IMAGE_EDITION" == "verachocq" ]]; then
         pacman-key --populate archlinux cachyos
     else
         pacman-key --populate archlinux

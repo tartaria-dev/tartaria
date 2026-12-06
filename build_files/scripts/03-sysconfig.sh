@@ -81,7 +81,7 @@ config_tooling() {
 }
 
 config_secboot() {
-    if [[ "$IMAGE_EDITION" == "burcombe" || "$IMAGE_EDITION" == "ferrovia" ]]; then
+    if [[ "$IMAGE_EDITION" == "burcombe" || "$IMAGE_EDITION" == "reverchon" ]]; then
         mkdir -p /usr/share/tartaria/certs
         openssl x509 -in /run/secrets/secureboot_cert -outform DER -out /usr/share/tartaria/certs/secureboot.der
     fi

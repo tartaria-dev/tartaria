@@ -27,7 +27,7 @@ final_sortrfs() {
     mkdir -p /sysroot /boot /usr/lib/ostree /var
 
     for dir in /{home,root,opt,mnt,srv}; do
-        if [[ "$IMAGE_EDITION" == "cryallis" || "$IMAGE_EDITION" == "solymari" ]]; then
+        if [[ "$IMAGE_EDITION" == "crysmawe" || "$IMAGE_EDITION" == "verachocq" ]]; then
             if [[ $dir == /root ]]; then
                 ln -sT "var${dir}home" "$dir"
             else

@@ -54,7 +54,7 @@ jobs:
         include:
           - IMAGE_EDITION: burcombe
             containerfile: ./build_files/images/Containerfile.arch-sealed
-          - IMAGE_EDITION: ferrovia
+          - IMAGE_EDITION: reverchon
             containerfile: ./build_files/images/Containerfile.cachy-sealed
 
     permissions:
@@ -172,9 +172,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - IMAGE_EDITION: cryallis
+          - IMAGE_EDITION: crysmawe
             containerfile: ./build_files/images/Containerfile.arch-nonsealed
-          - IMAGE_EDITION: solymari
+          - IMAGE_EDITION: verachocq
             containerfile: ./build_files/images/Containerfile.cachy-nonsealed
 
     permissions:

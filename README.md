@@ -31,10 +31,10 @@ Tartaria has eight variants that are composed as `<channel>-<edition>`.
 
 | Flavor    | Layout                                                                                           | Secure Boot | Base OS |
 |-----------|--------------------------------------------------------------------------------------------------|:-----------:|:-------:|
-| `cryallis` | [Standard](https://docs.fedoraproject.org/uk/bootc/filesystem/)                                  | No         | Arch    |
-| `solymari` | [Standard](https://docs.fedoraproject.org/uk/bootc/filesystem/)                                  | No         | CachyV3 |
+| `crysmawe` | [Standard](https://docs.fedoraproject.org/uk/bootc/filesystem/)                                  | No         | Arch    |
+| `verachocq` | [Standard](https://docs.fedoraproject.org/uk/bootc/filesystem/)                                  | No         | CachyV3 |
 | `burcombe` | [Sealed](https://bootc.dev/bootc/bootc-experimental-composefs.7.html#how-sealed-images-work)     | Yes        | Arch    |
-| `ferrovia` | [Sealed](https://bootc.dev/bootc/bootc-experimental-composefs.7.html#how-sealed-images-work)     | Yes        | CachyV3 |
+| `reverchon` | [Sealed](https://bootc.dev/bootc/bootc-experimental-composefs.7.html#how-sealed-images-work)     | Yes        | CachyV3 |
 
 ### Notes
 
