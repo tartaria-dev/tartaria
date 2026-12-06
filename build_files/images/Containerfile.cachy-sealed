@@ -17,8 +17,6 @@ RUN --mount=type=bind,src=build_files/scripts,dst=/build \
     bash /build/00-setup.sh && \
     bash /build/01-packages.sh
 
-RUN echo "::group::=== Build sysexts ==="
-
 FROM packages AS sysext-noctalia
 
 RUN --mount=type=bind,src=build_files/scripts,dst=/build \
@@ -35,8 +33,6 @@ RUN --mount=type=bind,src=build_files/scripts,dst=/build \
     --mount=type=tmpfs,dst=/tmp \
     bash /build/02-dshellext.sh duxshell
 
-RUN echo "::endgroup::"
-
 FROM packages AS base
 
 ARG IMAGE_CHANNEL
@@ -47,6 +43,7 @@ COPY --from=sysext-duxshell /out/duxshell.raw /usr/share/tartaria/sysexts/duxshe
 
 RUN --mount=type=bind,src=build_files/scripts,dst=/build \
     --mount=type=bind,src=build_files/config,dst=/config \
+    --mount=type=secret,id=secureboot_cert,required=true \
     --mount=type=tmpfs,dst=/tmp \
     bash /build/03-sysconfig.sh && \
     bash /build/04-finalize.sh
