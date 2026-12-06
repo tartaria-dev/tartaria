@@ -22,16 +22,16 @@ concurrency:
 
 jobs:
   build_push_sealed:
-    name: Build Tartaria (sealed) (stable-${{ matrix.IMAGE_FLAVOR }})
+    name: Build Tartaria (sealed) (stable-${{ matrix.IMAGE_EDITION }})
     runs-on: ubuntu-26.04
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
         include:
-          - IMAGE_FLAVOR: burcombe
+          - IMAGE_EDITION: burcombe
             containerfile: ./build_files/images/Containerfile.arch-sealed
-          - IMAGE_FLAVOR: ferrovia
+          - IMAGE_EDITION: ferrovia
             containerfile: ./build_files/images/Containerfile.cachy-sealed
 
     permissions:
@@ -143,16 +143,16 @@ jobs:
           cosign-key: ${{ secrets.SIGNING_SECRET }}
 
   build_push_nonsealed:
-    name: Build Tartaria (nonsealed) (stable-${{ matrix.IMAGE_FLAVOR }})
+    name: Build Tartaria (nonsealed) (stable-${{ matrix.IMAGE_EDITION }})
     runs-on: ubuntu-26.04
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
         include:
-          - IMAGE_FLAVOR: solymari
+          - IMAGE_EDITION: solymari
             containerfile: ./build_files/images/Containerfile.arch-nonsealed
-          - IMAGE_FLAVOR: cryallis
+          - IMAGE_EDITION: cryallis
             containerfile: ./build_files/images/Containerfile.cachy-nonsealed
 
     permissions:

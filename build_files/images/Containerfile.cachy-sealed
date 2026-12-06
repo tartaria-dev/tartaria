@@ -7,8 +7,7 @@ COPY --from=ghcr.io/ublue-os/brew:latest /system_files/ /system_files/
 
 FROM docker.io/cachyos/cachyos-v3:latest AS packages
 
-ARG IMAGE_FLAVOR
-ARG IMAGE_VARIANT
+ARG IMAGE_EDITION
 
 COPY --from=src /system_files/ /
 
@@ -40,8 +39,8 @@ RUN echo "::endgroup::"
 
 FROM packages AS base
 
-ARG IMAGE_FLAVOR
-ARG IMAGE_VARIANT
+ARG IMAGE_CHANNEL
+ARG IMAGE_EDITION
 
 COPY --from=sysext-noctalia /out/noctalia.raw /usr/share/tartaria/sysexts/noctalia.raw
 COPY --from=sysext-duxshell /out/duxshell.raw /usr/share/tartaria/sysexts/duxshell.raw

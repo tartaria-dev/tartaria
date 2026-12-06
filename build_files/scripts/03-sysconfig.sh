@@ -9,6 +9,8 @@ set -ouex pipefail
 ### system configuration
 
 config_system() {
+    install -d /etc/niri
+    
     echo "uninitialized" > /etc/machine-id
     ln -sf /usr/share/zoneinfo/UTC /etc/localtime
 

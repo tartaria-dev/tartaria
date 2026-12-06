@@ -24,7 +24,7 @@ gdsync_shellconf() {
     elif grep -Eq "saffron|amchoor" /usr/lib/os-release; then
         if [[ ! -f /etc/greetd/.no-sync-duxshell ]]; then
             touch /etc/greetd/.no-sync-duxshell
-            cp -arf /usr/share/greeter-defaults/duxshell/*.json /var/cache/dms-greeter/
+            cp -aRf /usr/share/greeter-defaults/duxshell/*.json /var/cache/dms-greeter/
         fi
     fi
 }
