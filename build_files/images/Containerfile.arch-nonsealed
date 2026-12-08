@@ -38,8 +38,8 @@ FROM packages AS base
 ARG IMAGE_CHANNEL
 ARG IMAGE_EDITION
 
-COPY --from=sysext-noctalia /out/noctalia.raw /usr/share/tartaria/sysexts/noctalia.raw
-COPY --from=sysext-duxshell /out/duxshell.raw /usr/share/tartaria/sysexts/duxshell.raw
+COPY --from=sysext-noctalia /out/noctalia.raw /usr/lib/dshellext/sysexts/noctalia.raw
+COPY --from=sysext-duxshell /out/duxshell.raw /usr/lib/dshellext/sysexts/duxshell.raw
 
 RUN --mount=type=bind,src=build_files/scripts,dst=/build \
     --mount=type=bind,src=build_files/config,dst=/config \

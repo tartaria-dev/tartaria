@@ -9,13 +9,14 @@ set -ouex pipefail
 ### system configuration
 
 config_system() {
-    install -d /etc/niri
+    mkdir -p /etc/{niri,extensions}
     
     echo "uninitialized" > /etc/machine-id
     ln -sf /usr/share/zoneinfo/UTC /etc/localtime
 
     ln -sT /usr/lib/systemd/system/getty@.service /usr/lib/systemd/system/autovt@.service
     ln -sT /usr/share/tartaria/cherries/dot_config/niri/config.kdl /etc/niri/config.kdl
+    ln -sT /usr/lib/dshellext/sysexts/noctalia.raw /etc/extensions/noctalia.raw
     
     sed -i '/DisableSandboxNetwork/d' /etc/pacman.conf
     sed -i '1s|/usr/bin/tty )|/usr/bin/tty 2>/dev/null )|' /etc/profile.d/gpm.sh

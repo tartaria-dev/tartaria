@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-only
+
+### set errexit + nounset + pipefail
+
+set -euo pipefail
+
+### greeter selection
+
+gselect() {
+    if [[ -f /etc/extensions/noctalia.raw && -f /usr/bin/noctalia-greeter-session ]]; then
+        exec env XCURSOR_THEME=Bibata-Original-Ice XCURSOR_SIZE=28 /usr/bin/noctalia-greeter-session -- --session niri
+    elif [[ -f /etc/extensions/duxshell.raw && -f /usr/bin/dms-greeter ]]; then
+        exec /usr/bin/dms-greeter --command niri
+    else
+        exec /usr/bin/agreety -c niri
+    fi
+}
+
+### main logic
+
+main() {
+    gselect
+}
+
+main

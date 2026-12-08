@@ -201,6 +201,7 @@ jobs:
         with:
           containerfiles: ${{ matrix.containerfile }}
           extra-args: |
+            --secret id=secureboot_cert,env=SECUREBOOT_CERT
             --volume ${{ github.workspace }}:/src
             --security-opt=label=disable
             --skip-unused-stages=false
