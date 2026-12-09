@@ -57,7 +57,7 @@ config_branding() {
 
     ln -sT /usr/lib/os-release /etc/os-release
 
-    sed -i "s/placeholder_name/Tartaria v3.1.0 Hephaestus/g" /usr/lib/os-release
+    sed -i "s/placeholder_name/Tartaria v4.0.0 Bacchus/g" /usr/lib/os-release
     sed -i "s/placeholder_date/$(date +%F.%H%M%S%N)/g" /usr/lib/os-release
     sed -i "s/placeholder_id/${IMAGE_CHANNEL}-${IMAGE_EDITION}/g" /usr/lib/os-release
     
