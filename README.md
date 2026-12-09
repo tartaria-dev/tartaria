@@ -1,7 +1,7 @@
 <p align="center">
   <img src="system_files/usr/share/pixmaps/tartaria-text-logo.svg" alt="Tartaria Logo" width="450">
 <h3 align="center">/tɑːrˈtɛəriə/</h3>
-<h3 align="center">Arch/CachyOSv3 Bootc | Niri | Noctalia/Dux</h3>
+<h3 align="center">Arch/CachyV3 Bootc | Niri | Noctalia/Dux</h3>
 <p align="center">
   <img width="1920" height="1080" alt="ame" src="https://github.com/user-attachments/assets/fa25ea63-b146-4626-8e5c-554a62549996" />
 </p>
@@ -11,16 +11,14 @@
 
 ## Description
 
-Tartaria is a custom opinionated Arch/CachyOSv3 bootc image built for general day-to-day usage, offering both Noctalia and Dux Shell.
+Tartaria is a custom opinionated Arch/CachyV3 bootc image built for general day-to-day usage, offering both Noctalia and Dux Shell.
 
 The name is inspired by the **[Black Tartarian](https://shop.arborday.org/treeguide/210)** cherry species; tastes great, and it sounds cool.
 
 
 ## Variants
 
-In total, Tartaria has sixteen variants. You've got choices.
-
-Variants are composed as `<channel>-<edition>-<flavor>`.
+Tartaria has eight variants that are composed as `<channel>-<edition>`.
 
 ### Channels
 
@@ -31,19 +29,12 @@ Variants are composed as `<channel>-<edition>-<flavor>`.
 
 ### Editions
 
-| Edition | Description                                              |
-|---------|----------------------------------------------------------|
-| `arch`  | **Arch Linux** with the standard Arch kernel             |
-| `cachy` | **CachyOS-v3** with the CachyOS-v3 BORE scheduler kernel |
-
-### Flavors
-
-| Flavor    | Layout                                                                                           | Secure Boot | Noctalia Shell | Dux Shell / DMS |
-|-----------|--------------------------------------------------------------------------------------------------|:-----------:|:--------------:|:---------------:|
-| `berbere` | [Standard](https://docs.fedoraproject.org/uk/bootc/filesystem/)                                  | No          | Yes            | No              |
-| `amchoor` | [Standard](https://docs.fedoraproject.org/uk/bootc/filesystem/)                                  | No          | No             | Yes             |
-| `maraska` | [Sealed](https://bootc.dev/bootc/bootc-experimental-composefs.7.html#how-sealed-images-work)     | Yes         | Yes            | No              |
-| `saffron` | [Sealed](https://bootc.dev/bootc/bootc-experimental-composefs.7.html#how-sealed-images-work)     | Yes         | No             | Yes             |
+| Flavor    | Layout                                                                                           | Secure Boot | Base OS |
+|-----------|--------------------------------------------------------------------------------------------------|:-----------:|:-------:|
+| `crysmawe` | [Standard](https://docs.fedoraproject.org/uk/bootc/filesystem/)                                  | No         | Arch    |
+| `verachocq` | [Standard](https://docs.fedoraproject.org/uk/bootc/filesystem/)                                  | No         | CachyV3 |
+| `burcombe` | [Sealed](https://bootc.dev/bootc/bootc-experimental-composefs.7.html#how-sealed-images-work)     | Yes        | Arch    |
+| `reverchon` | [Sealed](https://bootc.dev/bootc/bootc-experimental-composefs.7.html#how-sealed-images-work)     | Yes        | CachyV3 |
 
 ### Notes
 

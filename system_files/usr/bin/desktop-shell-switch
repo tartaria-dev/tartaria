@@ -1,0 +1,139 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-only
+
+### set errexit + errtrace + nounset + pipefail
+
+set -eEuo pipefail
+
+### variables
+
+previous=""
+
+### switch logic
+
+user_prompt() {
+    echo "[---] Switching shells."
+    echo "[---] Any open programs will be stopped, so please close them and save your work."
+    echo "[---] This will also reset all related dotfiles to their defaults."
+
+    echo -e "\n[---] Press any key to proceed, or CTRL+C to abort."
+
+    read -srn1 || true
+}
+
+rollback() {
+    trap - ERR
+    
+    echo "[!!!] Something went wrong, rolling back."
+    
+    if [[ -n $previous ]]; then
+        pkexec rm -f /etc/extensions/{noctalia,duxshell}.raw || true
+        pkexec ln -sT "/usr/lib/dshellext/sysexts/$previous.raw" "/etc/extensions/$previous.raw" || true
+        
+        pkexec systemd-sysext refresh || true
+        pkexec systemctl daemon-reload || true
+        systemctl --user daemon-reload || true
+
+        pkexec systemd-sysusers || true
+        pkexec systemd-tmpfiles --create || true
+
+        pkexec /usr/lib/dshellext/utils/dgreeter-confsync || true
+    fi
+    
+    systemctl --user start desktop-shell || true
+    
+    echo -e "\n[!!!] Switch failed. Press any key to close."
+
+    read -srn1 || true
+    exit 1
+}
+
+switch_desktop() {
+    local target links=0
+    
+    echo -e "\n[-i-] Beginning desktop switch."
+    echo "[-i-] You may be asked for authentication more than once."
+    echo -e "[-i-] Please do not turn off or reboot your system.\n"
+
+    trap rollback ERR SIGTERM
+    trap '' SIGINT SIGHUP
+
+    echo "[1/5] Stopping desktop shell."
+    systemctl --user stop desktop-shell
+
+    for s in noctalia duxshell; do
+        if [[ -L /etc/extensions/$s.raw ]]; then
+            previous=$s
+            links=$((links + 1))
+        fi
+    done
+    
+    case $links in
+        1)
+            if [[ $previous == noctalia ]]; then
+                target=duxshell
+            else
+                target=noctalia
+            fi
+            ;;
+
+        *)
+            echo "[-!-] Unexpected sysext state, defaulting to noctalia."
+            target=noctalia
+            ;;
+
+    esac
+
+    echo "[2/5] Replacing desktop shell sysext."
+    pkexec rm -f /etc/extensions/{noctalia,duxshell}.raw
+    pkexec ln -sT "/usr/lib/dshellext/sysexts/$target.raw" "/etc/extensions/$target.raw"
+    pkexec systemd-sysext refresh
+
+    echo "[3/5] Recreating system users and tmpfiles."
+    pkexec systemd-sysusers
+    pkexec systemd-tmpfiles --create
+    pkexec systemctl daemon-reload
+    systemctl --user daemon-reload
+
+    echo "[4/5] Copying default configs."
+    pkexec /usr/lib/dshellext/utils/dgreeter-confsync
+    chezmoi apply --force --keep-going -S /usr/share/tartaria/cherries --config "$HOME/.config/tartaria/chezmoi/chezmoi.toml" >/dev/null || echo "[-!-] Some dotfiles could not be applied."
+
+    echo "[5/5] Starting desktop shell."
+    systemctl --user start desktop-shell
+    sleep 3
+
+    if ! systemctl --user --quiet is-active desktop-shell || [[ $(systemctl --user show -p NRestarts --value desktop-shell) != 0 ]]; then
+        echo "[!!!] Failed to start desktop shell."
+        false
+    fi
+
+    trap - ERR SIGTERM SIGINT SIGHUP
+    clear
+
+    echo -e "\n[---] Desktop switch completed successfully."
+    echo "[---] Press any key to continue."
+
+    read -srn1 || true
+}
+
+### main logic
+
+main() {
+    if [[ "$EUID" == 0 || "$EUID" -lt 1000 ]]; then
+        echo "[!!!] Please do not run this as an administrator or system user."
+        exit 77
+    elif [[ $(loginctl list-users --no-legend | wc -l) -gt 1 ]]; then
+        echo -e "[-!-] More than one user is logged in, refusing to operate."
+        echo "[-!-] Log out of all other users and try again."
+        exit 1
+    elif [[ -z ${I_AM_SEPERATED_FROM_CGROUP:-} ]]; then
+        systemd-run --user --unit=desktop-shell-switch --collect kitty env I_AM_SEPERATED_FROM_CGROUP=1 desktop-shell-switch
+        exit 0
+    fi
+
+    user_prompt
+    switch_desktop
+}
+
+main

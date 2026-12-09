@@ -26,6 +26,7 @@ enable sync-greeter-configs.service
 enable systemd-resolved.service
 enable systemd-resolved-monitor.socket
 enable systemd-resolved-varlink.socket
+enable systemd-sysext.service
 enable tuned.service
 enable tuned-ppd.service
 enable uupd.timer

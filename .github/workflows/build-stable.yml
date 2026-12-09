@@ -22,20 +22,16 @@ concurrency:
 
 jobs:
   build_push_sealed:
-    name: Build Tartaria (sealed) (stable-${{ matrix.IMAGE_FLAVOR }})
+    name: Build Tartaria (sealed) (stable-${{ matrix.IMAGE_EDITION }})
     runs-on: ubuntu-26.04
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
         include:
-          - IMAGE_FLAVOR: arch-maraska
+          - IMAGE_EDITION: burcombe
             containerfile: ./build_files/images/Containerfile.arch-sealed
-          - IMAGE_FLAVOR: arch-saffron
-            containerfile: ./build_files/images/Containerfile.arch-sealed
-          - IMAGE_FLAVOR: cachy-maraska
-            containerfile: ./build_files/images/Containerfile.cachy-sealed
-          - IMAGE_FLAVOR: cachy-saffron
+          - IMAGE_EDITION: reverchon
             containerfile: ./build_files/images/Containerfile.cachy-sealed
 
     permissions:
@@ -54,8 +50,8 @@ jobs:
         id: prep
         uses: ./.github/actions/prepare-image
         with:
-          image-flavor: ${{ matrix.IMAGE_FLAVOR }}
-          default-tag: ${{ env.DEFAULT_TAG }}
+          image-channel: ${{ env.DEFAULT_TAG }}
+          image-edition: ${{ matrix.IMAGE_EDITION }}
 
       - name: Build base image
         id: build_base
@@ -74,8 +70,7 @@ jobs:
           squash: false
           build-args: |
             IMAGE_CHANNEL=${{ env.DEFAULT_TAG }}
-            IMAGE_FLAVOR=${{ matrix.IMAGE_FLAVOR }}
-            IMAGE_VARIANT=${{ env.DEFAULT_TAG }}-${{ matrix.IMAGE_FLAVOR }}
+            IMAGE_EDITION=${{ matrix.IMAGE_EDITION }}
           oci: true
 
       - name: Build split image
@@ -95,8 +90,7 @@ jobs:
           squash: false
           build-args: |
             IMAGE_CHANNEL=${{ env.DEFAULT_TAG }}
-            IMAGE_FLAVOR=${{ matrix.IMAGE_FLAVOR }}
-            IMAGE_VARIANT=${{ env.DEFAULT_TAG }}-${{ matrix.IMAGE_FLAVOR }}
+            IMAGE_EDITION=${{ matrix.IMAGE_EDITION }}
           oci: true
 
       - name: Build rechunked image
@@ -116,8 +110,7 @@ jobs:
           layers: true
           build-args: |
             IMAGE_CHANNEL=${{ env.DEFAULT_TAG }}
-            IMAGE_FLAVOR=${{ matrix.IMAGE_FLAVOR }}
-            IMAGE_VARIANT=${{ env.DEFAULT_TAG }}-${{ matrix.IMAGE_FLAVOR }}
+            IMAGE_EDITION=${{ matrix.IMAGE_EDITION }}
           oci: true
 
       - name: Build final image
@@ -150,21 +143,17 @@ jobs:
           cosign-key: ${{ secrets.SIGNING_SECRET }}
 
   build_push_nonsealed:
-    name: Build Tartaria (nonsealed) (stable-${{ matrix.IMAGE_FLAVOR }})
+    name: Build Tartaria (nonsealed) (stable-${{ matrix.IMAGE_EDITION }})
     runs-on: ubuntu-26.04
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
         include:
-          - IMAGE_FLAVOR: arch-berbere
-            containerfile: ./build_files/images/Containerfile.arch-nonsealed
-          - IMAGE_FLAVOR: arch-amchoor
-            containerfile: ./build_files/images/Containerfile.arch-nonsealed
-          - IMAGE_FLAVOR: cachy-berbere
+          - IMAGE_EDITION: crysmawe
             containerfile: ./build_files/images/Containerfile.cachy-nonsealed
-          - IMAGE_FLAVOR: cachy-amchoor
-            containerfile: ./build_files/images/Containerfile.cachy-nonsealed
+          - IMAGE_EDITION: verachocq
+            containerfile: ./build_files/images/Containerfile.arch-nonsealed
 
     permissions:
       contents: read
@@ -182,8 +171,8 @@ jobs:
         id: prep
         uses: ./.github/actions/prepare-image
         with:
-          image-flavor: ${{ matrix.IMAGE_FLAVOR }}
-          default-tag: ${{ env.DEFAULT_TAG }}
+          image-channel: ${{ env.DEFAULT_TAG }}
+          image-edition: ${{ matrix.IMAGE_EDITION }}
 
       - name: Build image
         id: build_image
@@ -191,6 +180,7 @@ jobs:
         with:
           containerfiles: ${{ matrix.containerfile }}
           extra-args: |
+            --secret id=secureboot_cert,env=SECUREBOOT_CERT
             --volume ${{ github.workspace }}:/src
             --security-opt=label=disable
             --skip-unused-stages=false
@@ -201,8 +191,7 @@ jobs:
           squash: false
           build-args: |
             IMAGE_CHANNEL=${{ env.DEFAULT_TAG }}
-            IMAGE_FLAVOR=${{ matrix.IMAGE_FLAVOR }}
-            IMAGE_VARIANT=${{ env.DEFAULT_TAG }}-${{ matrix.IMAGE_FLAVOR }}
+            IMAGE_EDITION=${{ matrix.IMAGE_EDITION }}
           oci: true
 
       - name: Publish build

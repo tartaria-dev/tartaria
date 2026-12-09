@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-only
+
+### set errexit + nounset + pipefail
+
+set -euo pipefail
+
+### config syncing
+
+sync_conf() {
+    if [[ -f /etc/extensions/noctalia.raw ]]; then
+        if [[ ! -f /etc/greetd/.no-sync-noctalia ]]; then
+            touch /etc/greetd/.no-sync-noctalia
+            cp -af /usr/share/greeter-defaults/noctalia/sync.toml /var/lib/noctalia-greeter/sync.toml
+        fi
+    elif [[ -f /etc/extensions/duxshell.raw ]]; then
+        if [[ ! -f /etc/greetd/.no-sync-duxshell ]]; then
+            touch /etc/greetd/.no-sync-duxshell
+            cp -aRf /usr/share/greeter-defaults/duxshell/*.json /var/cache/dms-greeter/
+        fi
+    fi
+}
+
+### main logic
+
+main() {
+    sync_conf
+}
+
+main
