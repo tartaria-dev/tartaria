@@ -10,7 +10,7 @@ StartLimitBurst=5
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/flatpak preinstall -y
+ExecStart=/usr/bin/dbus-run-session -- /usr/bin/flatpak preinstall -y
 ExecStart=/usr/bin/systemctl disable %n
 ExecStart=/usr/bin/systemctl mask %n
 RemainAfterExit=true
