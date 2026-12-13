@@ -45,7 +45,7 @@ concurrency:
 
 jobs:
   build_push:
-    name: Build Tartaria (stable-${{ matrix.IMAGE_EDITION }})
+    name: Build Tartaria (unstable-${{ matrix.IMAGE_EDITION }})
     runs-on: ubuntu-26.04
     timeout-minutes: 120
     strategy:
@@ -74,8 +74,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v5
         with:
-          ref: stable
-          fetch-depth: 0
+          ref: ${{ github.event_name != 'pull_request' && 'unstable' || '' }}
 
       - name: Prepare build
         id: prep
