@@ -1,0 +1,7 @@
+### sealed only, splits the kernel into /kernel
+
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+
+RUN mkdir -p /kernel && \
+    bootc container split-kernel-and-rootfs --rootfs / --output /kernel

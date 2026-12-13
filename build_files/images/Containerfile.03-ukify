@@ -1,3 +1,5 @@
+### sealed only, generates UKI and signed EFI binaries
+
 ARG BASE_IMAGE
 ARG SPLITKERNEL_IMAGE
 
