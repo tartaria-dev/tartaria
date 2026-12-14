@@ -42,11 +42,11 @@ usage:
     bushy <command>
 
 synopsis:
-    bash wrapper for switching between Tartaria variants and the Noctalia/Dux shells
+    bash wrapper for bootc and a rebase helper for switching between Tartaria shells/bases/channels
 
 commands:
     -h|--help|help              show this message
-    enable-devmode              enable devmode (runs "bootc usr-overlay" and turns off CShell)
+    devmode                     enable devmode for this boot (runs "bootc usr-overlay" and turns off CShell)
     switch-base                 switch between the Arch and CachyOS bases (current: $CURRENT_BASE)
     switch-channel              switch between the stable and unstable channels (current: $CURRENT_CHANNEL)
     switch-shell                switch between the Noctalia and Dux shells (current: $CURRENT_SHELL)
@@ -59,12 +59,14 @@ EOF
 
 
 user_prompt() {
-    if [[ "$1" == "base" ]]; then
-        echo -e "\n[---] Switching bases from $CURRENT_BASE to $TARGET_BASE."
+    if [[ "$1" == "base" || "$1" == "channel" ]]; then
+        local current_var="CURRENT_${1^^}" target_var="TARGET_${1^^}"
+        echo -e "\n[---] Switching ${1}s from ${!current_var} to ${!target_var}."
         echo "[---] This may take a few minutes, depending on your internet speed."
-    elif [[ "$1" == "channel" ]]; then
-        echo -e "\n[---] Switching channels from $CURRENT_CHANNEL to $TARGET_CHANNEL."
-        echo "[---] This may take a few minutes, depending on your internet speed."
+    elif [[ "$1" == "devmode" ]]; then
+        echo -e "\n[---] Enabling developer mode for this boot."
+        echo "[---] A read-write overlay will be mounted over /usr, and utilities like 'pacman' can be used."
+        echo "[---] To prevent errors, all container shells will be stopped (it will skip straight to a host shell)."
     elif [[ "$1" == "shell" ]]; then
         echo -e "\n[---] Switching shells from $CURRENT_SHELL to $TARGET_SHELL."
         echo "[---] Any open programs will be stopped, so please close them and save your work."
@@ -74,6 +76,17 @@ user_prompt() {
     echo -e "\n[---] Press any key to proceed, or CTRL+C to abort."
 
     read -srn1 || true
+}
+
+
+### devmode logic
+
+
+devmode(){
+    if [[ -z ${I_AM_SEPARATED_FROM_CGROUP:-} ]]; then
+        systemd-run --user --unit=util-bushy --collect kitty env I_AM_SEPARATED_FROM_CGROUP=1 bushy devmode
+        exit 0
+    fi
 }
 
 
