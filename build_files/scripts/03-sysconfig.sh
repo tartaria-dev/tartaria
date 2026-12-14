@@ -57,14 +57,17 @@ config_branding() {
 
     ln -sT /usr/lib/os-release /etc/os-release
 
-    sed -i "s/placeholder_name/Tartaria v4.0.0 Bacchus/g" /usr/lib/os-release
+    [[ $IMAGE_EDITION == reverchon || $IMAGE_EDITION == verachocq ]] && base=cachy || base=arch
+
+    sed -i "s/placeholder_name/Tartaria v4.0.0 Demetrius/g" /usr/lib/os-release
     sed -i "s/placeholder_date/$(date +%F.%H%M%S%N)/g" /usr/lib/os-release
     sed -i "s/placeholder_id/${IMAGE_CHANNEL}-${IMAGE_EDITION}/g" /usr/lib/os-release
-    
+    sed -i "s/placeholder_like/$base/g" /usr/lib/os-release    
+
     plymouth-set-default-theme tartaria
 
     cp "/usr/share/tartaria/faces/face-$(shuf -i 1-10 -n 1).png" /usr/share/tartaria/faces/default-face.png
-    
+
     retry git clone https://github.com/vinceliuice/MacTahoe-icon-theme
     bash ./MacTahoe-icon-theme/install.sh -t grey -n default-icons -d /usr/share/icons
 

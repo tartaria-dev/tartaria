@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-only
+
+### if -k was passed, don't fail on error
+
+if [[ ${2:-} != -k ]]; then
+    set -e
+fi
+
+### shell switching
+
+switch() {
+    rm -f /etc/extensions/{noctalia,duxshell}.raw
+    ln -sT "/usr/lib/dshellext/sysexts/$1.raw" "/etc/extensions/$1.raw"
+
+    systemd-sysext refresh
+    systemd-sysusers
+    systemd-tmpfiles --create
+    systemctl daemon-reload
+
+    /usr/lib/dshellext/utils/dgreeter-confsync
+
+    printf '%s\n' "$1" > /etc/dshellext_state.tmp && mv -f /etc/dshellext_state.tmp /etc/dshellext_state
+}
+
+### main logic
+
+main() {
+    case ${1:-} in
+        noctalia|duxshell)
+            ;;
+        *)
+            exit 2
+            ;;
+    esac
+    
+    switch "$1"
+}
+
+main "$@"
