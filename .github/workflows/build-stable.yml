@@ -58,8 +58,8 @@ jobs:
         id: prep
         uses: ./.github/actions/prepare-image
         with:
-          image-flavor: ${{ matrix.IMAGE_FLAVOR }}
-          default-tag: ${{ env.DEFAULT_TAG }}
+          image-channel: ${{ env.DEFAULT_TAG }}
+          image-edition: ${{ matrix.IMAGE_EDITION }}
 
       - name: Build base image
         id: build_base

@@ -1,5 +1,6 @@
 NAME="Tartaria"
 ID=tartaria
+ID_LIKE=placeholder_like
 LOGO=tartaria-logo
 PRETTY_NAME="placeholder_name"
 VARIANT_ID=placeholder_id
