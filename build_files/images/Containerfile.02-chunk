@@ -1,4 +1,4 @@
-### sealed and nonsealed, image rechunker
+### rechunk the image, shared
 
 ARG ROOTFS_IMAGE
 FROM ${ROOTFS_IMAGE} AS rechunk-base

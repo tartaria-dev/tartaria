@@ -83,7 +83,7 @@ jobs:
           image-channel: ${{ env.DEFAULT_TAG }}
           image-edition: ${{ matrix.IMAGE_EDITION }}
 
-      - name: Build base image
+      - name: Build base image (shared)
         id: build_base
         uses: redhat-actions/buildah-build@v3.1.0
         env:
@@ -103,7 +103,7 @@ jobs:
             DISTRO_IMAGE=${{ matrix.DISTRO_IMAGE }}
           oci: true
 
-      - name: Build split image
+      - name: Build split image (sealed)
         id: build_split
         if: matrix.SEALED
         uses: redhat-actions/buildah-build@v3.1.0
@@ -119,7 +119,7 @@ jobs:
             BASE_IMAGE=${{ steps.build_base.outputs.image-with-tag }}
           oci: true
 
-      - name: Build rechunked image
+      - name: Build rechunked image (shared)
         id: build_chunk
         uses: redhat-actions/buildah-build@v3.1.0
         with:
@@ -134,8 +134,8 @@ jobs:
             ROOTFS_IMAGE=${{ matrix.SEALED && steps.build_split.outputs.image-with-tag || steps.build_base.outputs.image-with-tag }}
           oci: true
 
-      - name: Build final image (sealed)
-        id: build_final_sealed
+      - name: Build ukified image (sealed)
+        id: build_ukify
         if: matrix.SEALED
         uses: redhat-actions/buildah-build@v3.1.0
         env:
@@ -147,9 +147,8 @@ jobs:
             --secret id=secureboot_key,env=SECUREBOOT_KEY
             --secret id=secureboot_cert,env=SECUREBOOT_CERT
             --security-opt=label=disable
-          image: ${{ env.IMAGE_NAME }}
-          tags: ${{ steps.prep.outputs.tags }}
-          labels: ${{ steps.prep.outputs.labels }}
+          image: stage-ukified
+          tags: ${{ github.run_id }}
           layers: true
           squash: false
           build-args: |
@@ -157,9 +156,7 @@ jobs:
             SPLITKERNEL_IMAGE=${{ steps.build_split.outputs.image-with-tag }}
           oci: true
 
-      - name: Build final image (nonsealed)
-        id: build_final_plain
-        if: ${{ !matrix.SEALED }}
+      - name: Build final image (shared)
         uses: redhat-actions/buildah-build@v3.1.0
         with:
           containerfiles: build_files/images/Containerfile.04-final
@@ -170,6 +167,8 @@ jobs:
           labels: ${{ steps.prep.outputs.labels }}
           layers: true
           squash: false
+          build-args: |
+            FINAL_BASE=${{ matrix.SEALED && steps.build_ukify.outputs.image-with-tag || 'oci:out' }}
           oci: true
 
       - name: Publish build

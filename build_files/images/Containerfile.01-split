@@ -1,4 +1,4 @@
-### sealed only, splits the kernel into /kernel
+### split the kernel into /kernel for UKIfying, sealed only
 
 ARG BASE_IMAGE
 FROM ${BASE_IMAGE}

@@ -1,4 +1,4 @@
-### base containerfile for assembling Tartaria
+### base image assembly, shared
 
 ARG IMAGE_CHANNEL
 ARG DISTRO_IMAGE

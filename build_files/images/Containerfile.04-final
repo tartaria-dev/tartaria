@@ -1,3 +1,4 @@
-### nonsealed only... yare yare...
+### build the final image, yare yare... this step is shared...
 
-FROM oci:out
+ARG FINAL_BASE=oci:out
+FROM ${FINAL_BASE}
