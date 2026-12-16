@@ -7,7 +7,7 @@ set -oue pipefail
 
 ### declare arrays
 
-bases=( "Arch" "CachyOSv3" )
+bases=( "Arch" "CachyV3" )
 names=("Arch-Saffron" "Arch-Maraska" "CachyOSv3-Saffron" "CachyOSv3-Maraska")
 tags=("arch-saffron" "arch-maraska" "cachy-saffron" "cachy-maraska")
 

@@ -2,11 +2,11 @@ name: Prepare image build
 description: Prepare image build
 
 inputs:
-  image-flavor:
-    description: Image flavor
+  image-channel:
+    description: Image channel
     required: true
-  default-tag:
-    description: Default tag
+  image-edition:
+    description: Image edition
     required: true
 
 outputs:
@@ -50,9 +50,9 @@ runs:
       id: metadata
       with:
         tags: |
-          type=raw,value=${{ inputs.default-tag }}-${{ inputs.image-flavor }}
-          type=raw,value=${{ inputs.default-tag }}-${{ inputs.image-flavor }}.{{date 'YYYYMMDD'}}
-          type=raw,value=${{ inputs.image-flavor }}-{{date 'YYYYMMDD'}}
+          type=raw,value=${{ inputs.image-channel }}-${{ inputs.image-edition }}
+          type=raw,value=${{ inputs.image-channel }}-${{ inputs.image-edition }}.{{date 'YYYYMMDD'}}
+          type=raw,value=${{ inputs.image-edition }}-{{date 'YYYYMMDD'}}
           type=sha,enable=${{ github.event_name == 'pull_request' }}
           type=ref,event=pr
         labels: |
@@ -64,7 +64,7 @@ runs:
           org.opencontainers.image.title=${{ env.IMAGE_NAME }}
           org.opencontainers.image.url=https://github.com/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}/tree/${{ github.sha }}
           org.opencontainers.image.vendor=${{ github.repository_owner }}
-          org.opencontainers.image.version=${{ inputs.default-tag }}.{{date 'YYYYMMDD'}}
+          org.opencontainers.image.version=${{ inputs.image-channel }}.{{date 'YYYYMMDD'}}
           io.artifacthub.package.deprecated=false
           io.artifacthub.package.keywords=${{ env.IMAGE_KEYWORDS }}
           io.artifacthub.package.license=Apache-2.0
