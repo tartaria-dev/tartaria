@@ -36,10 +36,10 @@ jobs:
             DISTRO_IMAGE: docker.io/cachyos/cachyos-v3:latest
             SEALED: true
           - IMAGE_EDITION: crysmawe
-            DISTRO_IMAGE: docker.io/cachyos/cachyos-v3:latest
+            DISTRO_IMAGE: archlinux:latest
             SEALED: false
           - IMAGE_EDITION: verachocq
-            DISTRO_IMAGE: archlinux:latest
+            DISTRO_IMAGE: docker.io/cachyos/cachyos-v3:latest
             SEALED: false
 
     permissions:

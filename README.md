@@ -29,7 +29,7 @@ Tartaria has eight variants that are composed as `<channel>-<edition>`.
 
 ### Editions
 
-| Flavor    | Layout                                                                                           | Secure Boot | Base OS |
+| Edition   | Layout                                                                                           | Secure Boot | Base OS |
 |-----------|--------------------------------------------------------------------------------------------------|:-----------:|:-------:|
 | `crysmawe` | [Standard](https://docs.fedoraproject.org/uk/bootc/filesystem/)                                  | No         | Arch    |
 | `verachocq` | [Standard](https://docs.fedoraproject.org/uk/bootc/filesystem/)                                  | No         | CachyV3 |
