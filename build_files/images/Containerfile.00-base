@@ -1,11 +1,14 @@
+### base image assembly, shared
+
 ARG IMAGE_CHANNEL
+ARG DISTRO_IMAGE
 
 FROM ghcr.io/tartaria-dev/cshell:${IMAGE_CHANNEL} AS src
 
 COPY /system_files/ /system_files/
 COPY --from=ghcr.io/ublue-os/brew:latest /system_files/ /system_files/
 
-FROM docker.io/cachyos/cachyos-v3:latest AS packages
+FROM ${DISTRO_IMAGE} AS packages
 
 ARG IMAGE_EDITION
 
@@ -50,10 +53,3 @@ RUN --mount=type=bind,src=build_files/scripts,dst=/build \
 
 RUN rm -rf /tmp/* /tmp/.* /run/* && \
     bootc container lint
-
-FROM quay.io/coreos/chunkah AS chunkah
-ARG CHUNKAH_CONFIG_STR
-RUN --mount=from=base,src=/,target=/chunkah,ro \
-    chunkah build --skip-special-files --max-layers 128 --prune /sysroot/ostree --output oci:/src/out
-
-FROM oci:out

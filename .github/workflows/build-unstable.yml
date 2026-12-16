@@ -44,8 +44,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build_push_sealed:
-    name: Build Tartaria (sealed) (unstable-${{ matrix.IMAGE_EDITION }})
+  build_push:
+    name: Build Tartaria (unstable-${{ matrix.IMAGE_EDITION }})
     runs-on: ubuntu-26.04
     timeout-minutes: 120
     strategy:
@@ -53,9 +53,17 @@ jobs:
       matrix:
         include:
           - IMAGE_EDITION: burcombe
-            containerfile: ./build_files/images/Containerfile.arch-sealed
+            DISTRO_IMAGE: archlinux:latest
+            SEALED: true
           - IMAGE_EDITION: reverchon
-            containerfile: ./build_files/images/Containerfile.cachy-sealed
+            DISTRO_IMAGE: docker.io/cachyos/cachyos-v3:latest
+            SEALED: true
+          - IMAGE_EDITION: crysmawe
+            DISTRO_IMAGE: archlinux:latest
+            SEALED: false
+          - IMAGE_EDITION: verachocq
+            DISTRO_IMAGE: docker.io/cachyos/cachyos-v3:latest
+            SEALED: false
 
     permissions:
       contents: read
@@ -75,15 +83,14 @@ jobs:
           image-channel: ${{ env.DEFAULT_TAG }}
           image-edition: ${{ matrix.IMAGE_EDITION }}
 
-      - name: Build base image
+      - name: Build base image (shared)
         id: build_base
         uses: redhat-actions/buildah-build@v3.1.0
         env:
           SECUREBOOT_CERT: ${{ secrets.SECUREBOOT_CERT }}
         with:
-          containerfiles: ${{ matrix.containerfile }}
+          containerfiles: ./build_files/images/Containerfile.00-base
           extra-args: |
-            --target base
             --secret id=secureboot_cert,env=SECUREBOOT_CERT
             --security-opt=label=disable
           image: stage-base
@@ -93,63 +100,55 @@ jobs:
           build-args: |
             IMAGE_CHANNEL=${{ env.DEFAULT_TAG }}
             IMAGE_EDITION=${{ matrix.IMAGE_EDITION }}
+            DISTRO_IMAGE=${{ matrix.DISTRO_IMAGE }}
           oci: true
 
-      - name: Build split image
+      - name: Build split image (sealed)
         id: build_split
+        if: matrix.SEALED
         uses: redhat-actions/buildah-build@v3.1.0
-        env:
-          SECUREBOOT_CERT: ${{ secrets.SECUREBOOT_CERT }}
         with:
-          containerfiles: ${{ matrix.containerfile }}
+          containerfiles: ./build_files/images/Containerfile.01-split
           extra-args: |
-            --target split-kernel
-            --secret id=secureboot_cert,env=SECUREBOOT_CERT
             --security-opt=label=disable
           image: stage-split
           tags: ${{ github.run_id }}
           layers: true
           squash: false
           build-args: |
-            IMAGE_CHANNEL=${{ env.DEFAULT_TAG }}
-            IMAGE_EDITION=${{ matrix.IMAGE_EDITION }}
+            BASE_IMAGE=${{ steps.build_base.outputs.image-with-tag }}
           oci: true
 
-      - name: Build rechunked image
+      - name: Build rechunked image (shared)
         id: build_chunk
         uses: redhat-actions/buildah-build@v3.1.0
-        env:
-          SECUREBOOT_CERT: ${{ secrets.SECUREBOOT_CERT }}
         with:
-          containerfiles: ${{ matrix.containerfile }}
+          containerfiles: ./build_files/images/Containerfile.02-chunk
           extra-args: |
-            --target chunkah
-            --secret id=secureboot_cert,env=SECUREBOOT_CERT
             --volume ${{ github.workspace }}:/src
             --security-opt=label=disable
           image: stage-chunked
           tags: ${{ github.run_id }}
           layers: true
           build-args: |
-            IMAGE_CHANNEL=${{ env.DEFAULT_TAG }}
-            IMAGE_EDITION=${{ matrix.IMAGE_EDITION }}
+            ROOTFS_IMAGE=${{ matrix.SEALED && steps.build_split.outputs.image-with-tag || steps.build_base.outputs.image-with-tag }}
           oci: true
 
-      - name: Build final image
-        id: build_image
+      - name: Build ukified image (sealed)
+        id: build_ukify
+        if: matrix.SEALED
         uses: redhat-actions/buildah-build@v3.1.0
         env:
           SECUREBOOT_KEY: ${{ secrets.SECUREBOOT_KEY }}
           SECUREBOOT_CERT: ${{ secrets.SECUREBOOT_CERT }}
         with:
-          containerfiles: build_files/images/Containerfile.seal-finalize
+          containerfiles: build_files/images/Containerfile.03-ukify
           extra-args: |
             --secret id=secureboot_key,env=SECUREBOOT_KEY
             --secret id=secureboot_cert,env=SECUREBOOT_CERT
             --security-opt=label=disable
-          image: ${{ env.IMAGE_NAME }}
-          tags: ${{ steps.prep.outputs.tags }}
-          labels: ${{ steps.prep.outputs.labels }}
+          image: stage-ukified
+          tags: ${{ github.run_id }}
           layers: true
           squash: false
           build-args: |
@@ -157,66 +156,23 @@ jobs:
             SPLITKERNEL_IMAGE=${{ steps.build_split.outputs.image-with-tag }}
           oci: true
 
-      - name: Publish build
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/unstable'
-        uses: ./.github/actions/publish-image
-        with:
-          tags: ${{ steps.prep.outputs.tags }}
-          cosign-key: ${{ secrets.SIGNING_SECRET }}
-
-  build_push_nonsealed:
-    name: Build Tartaria (nonsealed) (unstable-${{ matrix.IMAGE_EDITION }})
-    runs-on: ubuntu-26.04
-    timeout-minutes: 120
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - IMAGE_EDITION: crysmawe
-            containerfile: ./build_files/images/Containerfile.arch-nonsealed
-          - IMAGE_EDITION: verachocq
-            containerfile: ./build_files/images/Containerfile.cachy-nonsealed
-
-    permissions:
-      contents: read
-      packages: write
-      id-token: write
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v5
-        with:
-          ref: ${{ github.event_name != 'pull_request' && 'unstable' || '' }}
-
-      - name: Prepare build
-        id: prep
-        uses: ./.github/actions/prepare-image
-        with:
-          image-channel: ${{ env.DEFAULT_TAG }}
-          image-edition: ${{ matrix.IMAGE_EDITION }}
-
-      - name: Build image
-        id: build_image
+      - name: Build final image (shared)
         uses: redhat-actions/buildah-build@v3.1.0
         with:
-          containerfiles: ${{ matrix.containerfile }}
+          containerfiles: build_files/images/Containerfile.04-final
           extra-args: |
-            --secret id=secureboot_cert,env=SECUREBOOT_CERT
-            --volume ${{ github.workspace }}:/src
             --security-opt=label=disable
-            --skip-unused-stages=false
           image: ${{ env.IMAGE_NAME }}
           tags: ${{ steps.prep.outputs.tags }}
           labels: ${{ steps.prep.outputs.labels }}
           layers: true
           squash: false
           build-args: |
-            IMAGE_CHANNEL=${{ env.DEFAULT_TAG }}
-            IMAGE_EDITION=${{ matrix.IMAGE_EDITION }}
+            FINAL_BASE=${{ matrix.SEALED && steps.build_ukify.outputs.image-with-tag || 'oci:out' }}
           oci: true
 
       - name: Publish build
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/unstable'
+        if: github.event_name != 'pull_request'
         uses: ./.github/actions/publish-image
         with:
           tags: ${{ steps.prep.outputs.tags }}

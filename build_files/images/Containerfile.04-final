@@ -1,0 +1,4 @@
+### build the final image, yare yare... this step is shared...
+
+ARG FINAL_BASE=oci:out
+FROM ${FINAL_BASE}

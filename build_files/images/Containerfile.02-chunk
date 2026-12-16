@@ -1,0 +1,17 @@
+### rechunk the image, shared
+
+ARG ROOTFS_IMAGE
+FROM ${ROOTFS_IMAGE} AS rechunk-base
+
+RUN if [ -d /kernel ]; then \
+        kver=$(ls /kernel) && \
+        mkdir -p "/usr/share/split-kernel/$kver/" && \
+        cp "/kernel/$kver/vmlinuz" "/usr/share/split-kernel/$kver/" && \
+        rm -rf /kernel; \
+    fi
+
+FROM quay.io/coreos/chunkah AS chunkah
+ARG CHUNKAH_CONFIG_STR
+
+RUN --mount=from=rechunk-base,src=/,target=/chunkah,ro \
+    chunkah build --skip-special-files --max-layers 128 --prune /sysroot/ostree --output oci:/src/out
