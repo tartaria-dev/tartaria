@@ -8,12 +8,14 @@ set -euo pipefail
 ### config syncing
 
 sync_conf() {
-    if [[ -f /etc/extensions/noctalia.raw ]]; then
+    current_sysext=$(cat /etc/dshellext_state)
+    
+    if [[ $current_sysext == "noctalia" ]]; then
         if [[ ! -f /etc/greetd/.no-sync-noctalia ]]; then
             touch /etc/greetd/.no-sync-noctalia
             cp -af /usr/share/greeter-defaults/noctalia/sync.toml /var/lib/noctalia-greeter/sync.toml
         fi
-    elif [[ -f /etc/extensions/duxshell.raw ]]; then
+    else
         if [[ ! -f /etc/greetd/.no-sync-duxshell ]]; then
             touch /etc/greetd/.no-sync-duxshell
             cp -aRf /usr/share/greeter-defaults/duxshell/*.json /var/cache/dms-greeter/
