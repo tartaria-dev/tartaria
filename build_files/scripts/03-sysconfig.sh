@@ -79,9 +79,6 @@ config_tooling() {
     cp /config/01-flatpaks /usr/share/flatpak/preinstall.d/sysapps.preinstall
 
     glib-compile-schemas /usr/share/glib-2.0/schemas
-
-    retry wget -q https://github.com/1player/host-spawn/releases/download/v1.6.2/host-spawn-x86_64 -O /usr/lib/cshell/utils/host-spawn
-    chmod +x /usr/lib/cshell/utils/host-spawn
 }
 
 config_secboot() {

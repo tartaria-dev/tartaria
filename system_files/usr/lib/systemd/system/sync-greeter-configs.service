@@ -6,7 +6,7 @@ ConditionKernelCommandLine=!rd.live.image
 
 [Service]
 Type=oneshot
-ExecStart=/usr/lib/dshellext/utils/dgreeter-confsync
+ExecStart=/usr/lib/dshellext/utils/sync-greeter-configs
 
 [Install]
 WantedBy=multi-user.target

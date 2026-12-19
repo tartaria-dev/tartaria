@@ -3,7 +3,7 @@
 ARG IMAGE_CHANNEL
 ARG DISTRO_IMAGE
 
-FROM ghcr.io/tartaria-dev/cshell:${IMAGE_CHANNEL} AS src
+FROM ghcr.io/tartaria-dev/ambrunes:${IMAGE_CHANNEL} AS src
 
 COPY /system_files/ /system_files/
 COPY --from=ghcr.io/ublue-os/brew:latest /system_files/ /system_files/

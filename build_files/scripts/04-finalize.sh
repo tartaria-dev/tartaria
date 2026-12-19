@@ -24,7 +24,7 @@ final_sortrfs() {
     rm -rf /{boot,home,root,srv,mnt,var,opt,output}
     rm -rf /usr/lib/sysimage/{log,cache/pacman/pkg}
 
-    mkdir -p /sysroot /boot /usr/lib/ostree /var
+    mkdir -p /sysroot /sysusr /boot /usr/lib/ostree /var
 
     for dir in /{home,root,opt,mnt,srv}; do
         if [[ "$IMAGE_EDITION" == "crysmawe" || "$IMAGE_EDITION" == "verachocq" ]]; then
