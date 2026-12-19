@@ -1,3 +1,4 @@
+enable ambourne-containerd.service
 enable chezmoi-init.service
 enable chezmoi-update.timer
 enable desktop-shell.service
@@ -7,7 +8,6 @@ enable pipewire.socket
 enable pipewire-pulse.socket
 enable refresh-font-cache.service
 enable speech-dispatcher.socket
-enable cshell-containerd.service
 enable udiskie.service
 enable wireplumber.service
 enable wl-clip-persist.service
