@@ -38,12 +38,16 @@ syspkgs_misc() {
 
     retry curl -s https://api.github.com/repos/subframe7536/maple-font/releases/latest \
         | jq -r '.assets[].browser_download_url' \
-        | grep -iE '(nf|ttf).*\.zip$' \
-        | xargs -n 1 curl -sLO && unzip -qo '*.zip' -d /tmp/maplemono
+        | grep -E '/MapleMono-(NF-unhinted|TTF)\.zip$' \
+        | xargs -n 1 curl -sL --output-dir /tmp -O
+    
+    for z in /tmp/MapleMono-*.zip; do
+        name=$(basename "$z" .zip)
+        mkdir -p "/usr/share/fonts/maple-mono/$name"
+        unzip -qo "$z" -d "/usr/share/fonts/maple-mono/$name"
+    done
 
-    find /tmp/maplemono -name '*.ttf' -exec cp -f {} /usr/share/fonts/ \;
-
-    rm -rf /tmp/{macicons,purefish,maplemono}
+    rm -rf /tmp/{macicons,purefish,MapleMono-*.zip}
 }
 
 ### main logic

@@ -30,10 +30,9 @@ config_system() {
     mkdir -p /usr/lib/fontconfig/cache
     fc-cache -rsfv
     
-    chmod 750 /etc/polkit-1/rules.d
-    chown -R root:polkitd /etc/polkit-1/rules.d
-    
+    chmod 750 /etc/{polkit-1/rules,sudoers}.d
     chmod 0440 /etc/sudoers.d/00-wheel-lives-matter
+    chown -R root:polkitd /etc/polkit-1/rules.d
     visudo -cf /etc/sudoers.d/00-wheel-lives-matter
 }
 
