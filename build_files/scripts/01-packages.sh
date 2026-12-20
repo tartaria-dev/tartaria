@@ -41,7 +41,7 @@ syspkgs_misc() {
         | grep -iE '(nf|ttf).*\.zip$' \
         | xargs -n 1 curl -sLO && unzip -qo '*.zip' -d /tmp/maplemono
 
-    find /tmp/maplemono -name '*.ttf' -exec cp -f {} /usr/local/share/fonts/ \;
+    find /tmp/maplemono -name '*.ttf' -exec cp -f {} /usr/share/fonts/ \;
 
     rm -rf /tmp/{macicons,purefish,maplemono}
 }

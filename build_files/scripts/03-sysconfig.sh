@@ -9,6 +9,9 @@ set -ouex pipefail
 ### system configuration
 
 config_system() {
+    pacman -Rns --noconfirm cmake extra-cmake-modules
+    find /etc/ -name "*.pacnew" -type f -delete
+
     mkdir -p /etc/{niri,extensions}
     
     echo "uninitialized" > /etc/machine-id
@@ -23,9 +26,6 @@ config_system() {
     sed -i 's|uupd|& --disable-module-distrobox|' /usr/lib/systemd/system/uupd.service
     sed -i 's|^HOME=.*|HOME=/var/home|g' "/etc/default/useradd"
     sed -i 's|/var/cache/fontconfig|/usr/lib/fontconfig/cache|g' /etc/fonts/fonts.conf
-    
-    pacman -Rns --noconfirm cmake extra-cmake-modules
-    find /etc/ -name "*.pacnew" -type f -delete
 
     mkdir -p /usr/lib/fontconfig/cache
     fc-cache -rsfv

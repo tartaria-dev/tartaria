@@ -15,6 +15,7 @@ shadow
 chaotic-aur/shim-signed
 skopeo
 udev
+chaotic-aur/yay
 
 # ========> cli
 atuin

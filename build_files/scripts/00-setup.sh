@@ -42,8 +42,7 @@ setup_pacrepos() {
     retry pacman-key --recv-keys 5DE6BF3EBC86402E7A5C5D241FA48C960F9604CB 3056513887B78AEB --keyserver keyserver.ubuntu.com
     retry pacman-key --lsign-key 5DE6BF3EBC86402E7A5C5D241FA48C960F9604CB 3056513887B78AEB
 
-    pacman -U 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst'
-    pacman -U 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst'
+    pacman -U --noconfirm 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst' 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst'
 
     echo -e '\n[bootc]\nSigLevel = Required\nServer=https://github.com/hecknt/arch-bootc-pkgs/releases/download/$repo' >> /etc/pacman.conf
     echo -e '\n[chaotic-aur]\nUsage = Sync Search\nInclude = /etc/pacman.d/chaotic-mirrorlist' >> /etc/pacman.conf
