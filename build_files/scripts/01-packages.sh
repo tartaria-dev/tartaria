@@ -36,15 +36,10 @@ syspkgs_misc() {
     cp -R /tmp/purefish/functions/* /usr/share/fish/vendor_functions.d/
     cp -R /tmp/purefish/conf.d/* /usr/share/fish/vendor_conf.d/
 
-    retry curl -s https://api.github.com/repos/subframe7536/maple-font/releases/latest \
-        | jq -r '.assets[].browser_download_url' \
-        | grep -E '/MapleMono-(NF-unhinted|TTF)\.zip$' \
-        | xargs -n 1 curl -sL --output-dir /tmp -O
-    
-    for z in /tmp/MapleMono-*.zip; do
-        name=$(basename "$z" .zip)
-        mkdir -p "/usr/share/fonts/maple-mono/$name"
-        unzip -qo "$z" -d "/usr/share/fonts/maple-mono/$name"
+    for file in MapleMono-NF-unhinted MapleMono-TTF; do
+        retry curl -fsSL -o "/tmp/$file.zip" "https://github.com/subframe7536/maple-font/releases/latest/download/$file.zip"
+        mkdir -p "/usr/share/fonts/$file"
+        unzip -qo "/tmp/$file.zip" -d "/usr/share/fonts/$file"
     done
 
     rm -rf /tmp/{macicons,purefish,MapleMono-*.zip}
