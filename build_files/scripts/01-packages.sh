@@ -9,7 +9,7 @@ set -ouex pipefail
 ### system packages
 
 syspkgs_setup() {
-    mapfile -t packages < <(grep -vE '^[[:space:]]*(#|$)' /config/02-sys-pkgs)
+    mapfile -t packages < <(grep -vE '^[[:space:]]*(#|$)' /config/02-packages)
     
     case "$IMAGE_EDITION" in
         burcombe|crysmawe)
@@ -28,29 +28,22 @@ syspkgs_install() {
     unset packages
 }
 
-### AUR packages
-
-aurpkgs_setup() {
-    mapfile -t packages < <(grep -vE '^[[:space:]]*(#|$)' /config/03-aur-pkgs)
+syspkgs_misc() {
+    retry git clone https://github.com/vinceliuice/MacTahoe-icon-theme /tmp/macicons
+    bash /tmp/macicons/install.sh -t grey -n default-icons -d /usr/share/icons
     
-    useradd -m builder
+    retry git clone https://github.com/pure-fish/pure /tmp/purefish
+    cp -R /tmp/purefish/functions/* /usr/share/fish/vendor_functions.d/
+    cp -R /tmp/purefish/conf.d/* /usr/share/fish/vendor_conf.d/
 
-    mkdir -p /etc/sudoers.d
-    echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder
-    
-    retry runuser -u builder -- bash -c "git clone https://aur.archlinux.org/yay-bin.git /home/builder/yay-bin" >/dev/null
-    retry runuser -u builder -- bash -c "cd /home/builder/yay-bin && makepkg -si --noconfirm" >/dev/null
+    retry curl -s https://api.github.com/repos/subframe7536/maple-font/releases/latest \
+        | jq -r '.assets[].browser_download_url' \
+        | grep -iE '(nf|ttf).*\.zip$' \
+        | xargs -n 1 curl -sLO && unzip -qo '*.zip' -d /tmp/maplemono
 
-    rm -rf /home/builder/yay-bin
-}
+    find /tmp/maplemono -name '*.ttf' -exec cp -f {} /usr/local/share/fonts/ \;
 
-aurpkgs_install() {
-    if ! retry runuser -u builder -- bash -c "yay -S --noconfirm --needed ${packages[*]} >/output/logs/yay.log 2>&1"; then
-        cat /output/logs/yay.log
-        exit 1
-    fi
-
-    unset packages
+    rm -rf /tmp/{macicons,purefish,maplemono}
 }
 
 ### main logic
@@ -60,9 +53,7 @@ main() {
 
     syspkgs_setup
     syspkgs_install
-
-    aurpkgs_setup
-    aurpkgs_install
+    syspkgs_misc
 
     script_cleanup
 

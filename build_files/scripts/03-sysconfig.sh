@@ -39,10 +39,10 @@ config_system() {
 
 config_services() {
     mkdir -p /usr/lib/systemd/system-preset
-    cp /config/04-sys-servs /usr/lib/systemd/system-preset/00-tartaria.preset
+    cp /config/03-sys-servs /usr/lib/systemd/system-preset/00-tartaria.preset
 
     mkdir -p /usr/lib/systemd/user-preset
-    cp /config/05-usr-servs /usr/lib/systemd/user-preset/00-tartaria.preset
+    cp /config/04-usr-servs /usr/lib/systemd/user-preset/00-tartaria.preset
 
     systemctl preset-all
     systemctl --global preset-all
@@ -67,11 +67,6 @@ config_branding() {
     plymouth-set-default-theme tartaria
 
     cp "/usr/share/tartaria/faces/face-$(shuf -i 1-10 -n 1).png" /usr/share/tartaria/faces/default-face.png
-
-    retry git clone https://github.com/vinceliuice/MacTahoe-icon-theme
-    bash ./MacTahoe-icon-theme/install.sh -t grey -n default-icons -d /usr/share/icons
-
-    rm -rf MacTahoe-icon-theme
 }
 
 config_tooling() {
