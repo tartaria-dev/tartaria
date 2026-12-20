@@ -12,8 +12,10 @@ linux-firmware
 mokutil
 ostree
 shadow
+chaotic-aur/shim-signed
 skopeo
 udev
+chaotic-aur/yay
 
 # ========> cli
 atuin
@@ -59,10 +61,13 @@ erofs-utils
 exfatprogs
 f2fs-tools
 jfsutils
+libmtp
 mtools
 nilfs-utils
 ntfs-3g
 udftools
+udiskie
+udisks2
 xfsprogs
 
 # ========> hardware
@@ -80,6 +85,7 @@ iio-sensor-proxy
 intel-media-driver
 intel-ucode
 libva-intel-driver
+linux-firmware-intel
 lm_sensors
 usbutils
 vpl-gpu-rt
@@ -90,6 +96,7 @@ xf86-video-amdgpu
 zram-generator
 
 # ========> graphics
+libglvnd
 mesa
 mesa-utils
 wayland-utils
@@ -97,7 +104,6 @@ xwayland-satellite
 
 # ========> audio
 alsa-firmware
-linux-firmware-intel
 pipewire
 pipewire-alsa
 pipewire-audio
@@ -111,7 +117,6 @@ wireplumber
 # ========> network
 firewalld
 inetutils
-libmtp
 mtr
 networkmanager
 nss-mdns
@@ -119,8 +124,6 @@ samba
 smbclient
 tcpdump
 traceroute
-udiskie
-udisks2
 
 # ========> containers
 crun
@@ -136,7 +139,6 @@ gst-plugins-bad
 gst-plugins-base
 gst-plugins-good
 gst-plugins-ugly
-libglvnd
 librsvg
 mpv-mpris
 playerctl
@@ -159,9 +161,16 @@ ttf-overpass
 unicode-emoji
 wqy-microhei
 
+# ========> theming
+adw-gtk-theme
+chaotic-aur/bibata-cursor-theme
+chaotic-aur/darkly-qt6-git
+orchis-theme
+chaotic-aur/python-clickgen
+chaotic-aur/qt6ct-kde
+
 # ========> interface
 accountsservice
-adw-gtk-theme
 archlinux-xdg-menu
 brightnessctl
 chezmoi
@@ -177,7 +186,6 @@ inotify-tools
 libappindicator
 niri
 orca
-orchis-theme
 shared-mime-info
 tuned
 tuned-ppd
@@ -192,8 +200,10 @@ xdg-utils
 # ========> apps
 ark
 bazaar
+distroshelf
 flatseal
 kitty
 nautilus
 partitionmanager
 sushi
+chaotic-aur/valent-git

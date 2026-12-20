@@ -1,0 +1,15 @@
+[Unit]
+Description=Bind mount for /sysusr
+DefaultDependencies=no
+After=local-fs.target
+Before=systemd-sysext.service systemd-sysext-initrd.service ambourne-filesystemd.service
+ConditionKernelCommandLine=!rd.live.image
+
+[Mount]
+What=/usr
+Where=/sysusr
+Type=none
+Options=bind,ro,private
+
+[Install]
+WantedBy=multi-user.target

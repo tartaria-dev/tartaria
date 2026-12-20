@@ -23,26 +23,24 @@ config_system() {
     sed -i 's|uupd|& --disable-module-distrobox|' /usr/lib/systemd/system/uupd.service
     sed -i 's|^HOME=.*|HOME=/var/home|g' "/etc/default/useradd"
     sed -i 's|/var/cache/fontconfig|/usr/lib/fontconfig/cache|g' /etc/fonts/fonts.conf
-    
-    pacman -Rns --noconfirm cmake extra-cmake-modules
+
     find /etc/ -name "*.pacnew" -type f -delete
 
     mkdir -p /usr/lib/fontconfig/cache
     fc-cache -rsfv
     
-    chmod 750 /etc/polkit-1/rules.d
+    chmod 750 /etc/{polkit-1/rules,sudoers}.d
+    chmod 0440 /etc/sudoers.d/00-wheel-lives-matter
     chown -R root:polkitd /etc/polkit-1/rules.d
-    
-    chmod 0440 /etc/sudoers.d/00-give-wheel-rights
-    visudo -cf /etc/sudoers.d/00-give-wheel-rights
+    visudo -cf /etc/sudoers.d/00-wheel-lives-matter
 }
 
 config_services() {
     mkdir -p /usr/lib/systemd/system-preset
-    cp /config/04-sys-servs /usr/lib/systemd/system-preset/00-tartaria.preset
+    cp /config/03-sys-servs /usr/lib/systemd/system-preset/00-tartaria.preset
 
     mkdir -p /usr/lib/systemd/user-preset
-    cp /config/05-usr-servs /usr/lib/systemd/user-preset/00-tartaria.preset
+    cp /config/04-usr-servs /usr/lib/systemd/user-preset/00-tartaria.preset
 
     systemctl preset-all
     systemctl --global preset-all
@@ -67,11 +65,6 @@ config_branding() {
     plymouth-set-default-theme tartaria
 
     cp "/usr/share/tartaria/faces/face-$(shuf -i 1-10 -n 1).png" /usr/share/tartaria/faces/default-face.png
-
-    retry git clone https://github.com/vinceliuice/MacTahoe-icon-theme
-    bash ./MacTahoe-icon-theme/install.sh -t grey -n default-icons -d /usr/share/icons
-
-    rm -rf MacTahoe-icon-theme
 }
 
 config_tooling() {
@@ -79,9 +72,6 @@ config_tooling() {
     cp /config/01-flatpaks /usr/share/flatpak/preinstall.d/sysapps.preinstall
 
     glib-compile-schemas /usr/share/glib-2.0/schemas
-
-    retry wget -q https://github.com/1player/host-spawn/releases/download/v1.6.2/host-spawn-x86_64 -O /usr/lib/cshell/utils/host-spawn
-    chmod +x /usr/lib/cshell/utils/host-spawn
 }
 
 config_secboot() {

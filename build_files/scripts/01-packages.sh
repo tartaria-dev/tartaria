@@ -9,7 +9,7 @@ set -ouex pipefail
 ### system packages
 
 syspkgs_setup() {
-    mapfile -t packages < <(grep -vE '^[[:space:]]*(#|$)' /config/02-sys-pkgs)
+    mapfile -t packages < <(grep -vE '^[[:space:]]*(#|$)' /config/02-packages)
     
     case "$IMAGE_EDITION" in
         burcombe|crysmawe)
@@ -28,29 +28,21 @@ syspkgs_install() {
     unset packages
 }
 
-### AUR packages
-
-aurpkgs_setup() {
-    mapfile -t packages < <(grep -vE '^[[:space:]]*(#|$)' /config/03-aur-pkgs)
+syspkgs_misc() {
+    retry git clone https://github.com/vinceliuice/MacTahoe-icon-theme /tmp/macicons
+    bash /tmp/macicons/install.sh -t grey -n default-icons -d /usr/share/icons
     
-    useradd -m builder
+    retry git clone https://github.com/pure-fish/pure /tmp/purefish
+    cp -R /tmp/purefish/functions/* /usr/share/fish/vendor_functions.d/
+    cp -R /tmp/purefish/conf.d/* /usr/share/fish/vendor_conf.d/
 
-    mkdir -p /etc/sudoers.d
-    echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder
-    
-    retry runuser -u builder -- bash -c "git clone https://aur.archlinux.org/yay-bin.git /home/builder/yay-bin" >/dev/null
-    retry runuser -u builder -- bash -c "cd /home/builder/yay-bin && makepkg -si --noconfirm" >/dev/null
+    for file in MapleMono-NF-unhinted MapleMono-TTF; do
+        retry curl -fsSL -o "/tmp/$file.zip" "https://github.com/subframe7536/maple-font/releases/latest/download/$file.zip"
+        mkdir -p "/usr/share/fonts/$file"
+        unzip -qo "/tmp/$file.zip" -d "/usr/share/fonts/$file"
+    done
 
-    rm -rf /home/builder/yay-bin
-}
-
-aurpkgs_install() {
-    if ! retry runuser -u builder -- bash -c "yay -S --noconfirm --needed ${packages[*]} >/output/logs/yay.log 2>&1"; then
-        cat /output/logs/yay.log
-        exit 1
-    fi
-
-    unset packages
+    rm -rf /tmp/{macicons,purefish,MapleMono-*.zip}
 }
 
 ### main logic
@@ -60,9 +52,7 @@ main() {
 
     syspkgs_setup
     syspkgs_install
-
-    aurpkgs_setup
-    aurpkgs_install
+    syspkgs_misc
 
     script_cleanup
 
