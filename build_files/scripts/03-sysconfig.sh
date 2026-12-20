@@ -33,8 +33,8 @@ config_system() {
     chmod 750 /etc/polkit-1/rules.d
     chown -R root:polkitd /etc/polkit-1/rules.d
     
-    chmod 0440 /etc/sudoers.d/00-give-wheel-rights
-    visudo -cf /etc/sudoers.d/00-give-wheel-rights
+    chmod 0440 /etc/sudoers.d/00-wheel-lives-matter
+    visudo -cf /etc/sudoers.d/00-wheel-lives-matter
 }
 
 config_services() {
