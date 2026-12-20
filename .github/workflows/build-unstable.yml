@@ -81,7 +81,7 @@ jobs:
 
       - name: Build base image
         id: build_base
-        uses: redhat-actions/buildah-build@v3.1.0
+        uses: redhat-actions/buildah-build@v3.2.0
         env:
           SECUREBOOT_CERT: ${{ secrets.SECUREBOOT_CERT }}
         with:
@@ -102,7 +102,7 @@ jobs:
 
       - name: Build split image
         id: build_split
-        uses: redhat-actions/buildah-build@v3.1.0
+        uses: redhat-actions/buildah-build@v3.2.0
         env:
           SECUREBOOT_CERT: ${{ secrets.SECUREBOOT_CERT }}
         with:
@@ -123,7 +123,7 @@ jobs:
 
       - name: Build rechunked image
         id: build_chunk
-        uses: redhat-actions/buildah-build@v3.1.0
+        uses: redhat-actions/buildah-build@v3.2.0
         env:
           SECUREBOOT_CERT: ${{ secrets.SECUREBOOT_CERT }}
         with:
@@ -144,7 +144,7 @@ jobs:
 
       - name: Build final image
         id: build_image
-        uses: redhat-actions/buildah-build@v3.1.0
+        uses: redhat-actions/buildah-build@v3.2.0
         env:
           SECUREBOOT_KEY: ${{ secrets.SECUREBOOT_KEY }}
           SECUREBOOT_CERT: ${{ secrets.SECUREBOOT_CERT }}
@@ -208,7 +208,7 @@ jobs:
 
       - name: Build image
         id: build_image
-        uses: redhat-actions/buildah-build@v3.1.0
+        uses: redhat-actions/buildah-build@v3.2.0
         with:
           containerfiles: ${{ matrix.containerfile }}
           extra-args: |
