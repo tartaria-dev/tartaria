@@ -48,7 +48,7 @@ syspkgs_misc() {
 ### main logic
 
 main() {
-    echo "::group::=== Install system packages ==="
+    echo "::group::=== Install packages ==="
 
     syspkgs_setup
     syspkgs_install

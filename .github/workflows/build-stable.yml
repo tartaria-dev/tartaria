@@ -69,6 +69,7 @@ jobs:
         with:
           containerfiles: ./build_files/images/Containerfile.00-base
           extra-args: |
+            --jobs=2
             --secret id=secureboot_cert,env=SECUREBOOT_CERT
             --security-opt=label=disable
           image: stage-base
