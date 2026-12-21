@@ -4,6 +4,7 @@
 ### script setup
 
 source /config/00-functions
+exec > >(sed -u "s/^/[$1] /") 2>&1
 set -ouex pipefail
 
 ### sysext build
@@ -50,15 +51,11 @@ sysext_build_comp() {
 
 ### main logic
 
-main() {
-    echo "::group::=== Build $1 sysext ==="
-    
+main() {  
     sysext_pkg_inst "$1"
     sysext_build_comp "$1"
 
     script_cleanup
-
-    echo "::endgroup::"
 }
 
 main "$1"
