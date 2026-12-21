@@ -39,7 +39,7 @@ uki_sign() {
 ### main logic
 
 main() {
-    echo "::group::===========================> Create Signed UKI"
+    echo "::group::=== UKIfy image ==="
 
     uki_setup
     uki_create

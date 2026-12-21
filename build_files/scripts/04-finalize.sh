@@ -44,7 +44,7 @@ final_sortrfs() {
 ### main logic
 
 main() {
-    echo "::group::=== Finalize image build ==="
+    echo "::group::=== Finalize build ==="
 
     final_geninit
     final_sortrfs

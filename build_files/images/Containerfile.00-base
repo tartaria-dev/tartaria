@@ -20,7 +20,7 @@ RUN --mount=type=bind,src=build_files/scripts,dst=/build \
     bash /build/00-setup.sh && \
     bash /build/01-packages.sh
 
-RUN echo "::group::=== Build $1 sysext ==="
+RUN echo "::group::=== Install sysexts ==="
 
 FROM packages AS sysext-noctalia
 
