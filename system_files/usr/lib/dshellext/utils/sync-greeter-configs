@@ -9,23 +9,34 @@ set -euo pipefail
 
 sync_conf() {
     current_sysext=$(cat /etc/dshellext_state)
+    sync_marker="/etc/greetd/.no-sync-${current_sysext}"
+
+    if [[ -z $force || -f $sync_marker ]]; then
+        return
+    fi
     
     if [[ $current_sysext == "noctalia" ]]; then
-        if [[ ! -f /etc/greetd/.no-sync-noctalia ]]; then
-            touch /etc/greetd/.no-sync-noctalia
+        if [[ -n ${force:-} || ! -f /etc/greetd/.no-sync-noctalia ]]; then
             cp -af /usr/share/greeter-defaults/noctalia/sync.toml /var/lib/noctalia-greeter/sync.toml
         fi
     else
-        if [[ ! -f /etc/greetd/.no-sync-duxshell ]]; then
-            touch /etc/greetd/.no-sync-duxshell
+        if [[ -n ${force:-} || ! -f /etc/greetd/.no-sync-duxshell ]]; then
             cp -aRf /usr/share/greeter-defaults/duxshell/*.json /var/cache/dms-greeter/
         fi
     fi
+
+    touch "$sync_marker"
 }
 
 ### main logic
 
 main() {
+    force=""
+    
+    if [[ ${1:-} == "--force" ]]; then
+        force=67
+    fi
+    
     sync_conf
 }
 
