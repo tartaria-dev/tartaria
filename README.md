@@ -7,7 +7,7 @@
 </p>
 
 > [!WARNING]
-> **NVIDIA variants have been replaced with Dux Shell variants** due to a lack of testing and need for space. If you would prefer to keep Noctalia Shell, **switch to `berbere`/`maraska` ASAP**.
+> **Variants are getting reworked.** Please be ready to switch over when v4 releases.
 
 ## Description
 
