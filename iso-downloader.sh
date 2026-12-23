@@ -101,7 +101,7 @@ dl_pulliso() {
 
     podman run -it --rm ghcr.io/sigstore/cosign/cosign:v3.1.3 verify \
       "ghcr.io/tartaria-dev/tartaria-iso:${tag}" \
-      --certificate-identity="https://github.com/tartaria-dev/tartaria/.github/workflows/iso-build.yml@refs/heads/stable" \
+      --certificate-identity="https://github.com/tartaria-dev/tartaria/.github/workflows/build-iso.yml@refs/heads/stable" \
       --certificate-oidc-issuer="https://token.actions.githubusercontent.com" >/dev/null
 
     trap 'dl_clean && echo "\n[!!!] ISO failed to download. Check your connection and re-run this script."' ERR
