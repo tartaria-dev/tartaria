@@ -106,7 +106,7 @@ dl_pulliso() {
 
     trap 'dl_clean && echo "\n[!!!] ISO failed to download. Check your connection and re-run this script."' ERR
 
-    podman run -it --rm -v "$HOME"/Downloads/tartaria-iso:/workspace ghcr.io/oras-project/oras:v1.3.4 \
+    podman run -it --rm -v "$HOME"/Downloads/tartaria-iso:/workspace:Z ghcr.io/oras-project/oras:v1.3.4 \
         pull "ghcr.io/tartaria-dev/tartaria-iso:${tag}"
 
     mv "$HOME"/Downloads/tartaria-iso/iso/tartaria-${tag}.iso "$HOME"/Downloads/tartaria-iso/tartaria.iso
