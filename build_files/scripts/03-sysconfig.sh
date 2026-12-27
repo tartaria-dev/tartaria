@@ -28,6 +28,8 @@ config_system() {
 
     mkdir -p /usr/lib/fontconfig/cache
     fc-cache -rsfv
+
+    chmod u+s /usr/bin/newuidmap /usr/bin/newgidmap
     
     chmod 750 /etc/{polkit-1/rules,sudoers}.d
     chmod 0440 /etc/sudoers.d/00-wheel-lives-matter
