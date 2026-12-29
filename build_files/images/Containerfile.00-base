@@ -22,7 +22,6 @@ FROM packages AS sysext-noctalia
 
 RUN --mount=type=bind,src=build_files/scripts,dst=/build \
     --mount=type=bind,src=build_files/config,dst=/config \
-    --mount=type=bind,from=ghcr.io/tartaria-dev/cherries:latest,src=/,dst=/cherries \
     --mount=type=tmpfs,dst=/tmp \
     bash /build/02-dshellext.sh noctalia
 
@@ -30,7 +29,6 @@ FROM packages AS sysext-duxshell
 
 RUN --mount=type=bind,src=build_files/scripts,dst=/build \
     --mount=type=bind,src=build_files/config,dst=/config \
-    --mount=type=bind,from=ghcr.io/tartaria-dev/cherries:latest,src=/,dst=/cherries \
     --mount=type=tmpfs,dst=/tmp \
     bash /build/02-dshellext.sh duxshell
 
