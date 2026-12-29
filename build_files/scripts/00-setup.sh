@@ -21,6 +21,8 @@ setup_pacdirs() {
 
     set -e
 
+    rm -rf /var/lib/pacman /var/cache/pacman /var/log/pacman.log
+
     sed -i -e "/= *\/var/ s/^#//" -e "s@= */var@= /usr/lib/sysimage@g" -e "/DownloadUser/d" /etc/pacman.conf
 
     if [[ "$IMAGE_EDITION" == "reverchon" || "$IMAGE_EDITION" == "verachocq" ]]; then

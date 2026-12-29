@@ -43,7 +43,10 @@ sysext_build_comp() {
 
     tar -C / --null --no-recursion -T /tmp/files.null -cf - | tar -C /out/root -xpf -
 
+    retry git clone -b "$IMAGE_CHANNEL" https://github.com/tartaria-dev/cherrybush /cherries
     cp -R "/cherries/$1"/* /out/root/usr/share/tartaria/cherries/
+    rm -rf /cherries
+    
     echo "ID=_any" > "/out/root/usr/lib/extension-release.d/extension-release.$1"
 
     mkfs.erofs -zzstd,19 -C65536 -Eall-fragments,fragdedupe=inode -T0 -Uclear -L "sysext-$1" "/out/${1}.raw" /out/root >/dev/null

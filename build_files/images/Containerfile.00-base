@@ -1,18 +1,14 @@
 ### base image assembly, shared
 
-ARG IMAGE_CHANNEL
 ARG DISTRO_IMAGE
-
-FROM ghcr.io/tartaria-dev/ambrunes:${IMAGE_CHANNEL} AS src
-
-COPY /system_files/ /system_files/
-COPY --from=ghcr.io/ublue-os/brew:latest /system_files/ /system_files/
 
 FROM ${DISTRO_IMAGE} AS packages
 
+ARG IMAGE_CHANNEL
 ARG IMAGE_EDITION
 
-COPY --from=src /system_files/ /
+COPY /system_files/ /
+COPY --from=ghcr.io/ublue-os/brew:latest /system_files/ /
 
 RUN --mount=type=bind,src=build_files/scripts,dst=/build \
     --mount=type=bind,src=build_files/config,dst=/config \
