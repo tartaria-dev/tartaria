@@ -3,6 +3,7 @@ Description=Preinstall system flatpaks
 After=network-online.target enable-flathub-repo.service
 Wants=network-online.target enable-flathub-repo.service
 ConditionPathExists=/usr/bin/flatpak
+ConditionPathExists=!/etc/.flatpak-preinstall-done
 ConditionKernelCommandLine=!rd.live.image
 Documentation=man:flatpak-preinstall(1)
 StartLimitIntervalSec=300
@@ -11,8 +12,7 @@ StartLimitBurst=5
 [Service]
 Type=oneshot
 ExecStart=/usr/bin/dbus-run-session -- /usr/bin/flatpak preinstall -y
-ExecStart=/usr/bin/systemctl disable %n
-ExecStart=/usr/bin/systemctl mask %n
+ExecStart=/usr/bin/touch /etc/.flatpak-preinstall-done
 RemainAfterExit=true
 Restart=on-failure
 RestartSec=30
