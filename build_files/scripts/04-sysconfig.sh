@@ -29,8 +29,6 @@ config_system() {
     mkdir -p /usr/lib/fontconfig/cache
     fc-cache -rsfv
 
-    echo '@{HOMEDIRS}+=/var/home/' > /etc/apparmor.d/tunables/home.d/var-home
-
     chmod u+s /usr/bin/newuidmap /usr/bin/newgidmap
     
     chmod 750 /etc/{polkit-1/rules,sudoers}.d

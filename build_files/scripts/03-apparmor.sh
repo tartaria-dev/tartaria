@@ -10,7 +10,9 @@ set -ouex pipefail
 
 apparmor_setup() {
     mkdir -p /usr/lib/apparmor/cache
+
     echo 'cache-loc /usr/lib/apparmor/cache' >> /etc/apparmor/parser.conf
+    echo '@{HOMEDIRS}+=/var/home/' > /etc/apparmor.d/tunables/home.d/var-home # recognize /var/home as if it were /home
 }
 
 apparmor_kfdump(){
