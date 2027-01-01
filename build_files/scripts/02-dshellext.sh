@@ -15,10 +15,10 @@ sysext_pkg_inst() {
 
     case $1 in
         noctalia)
-            pacman -S --noconfirm --needed noctalia noctalia-greeter >/dev/null
+            retry pacman -S --noconfirm --needed noctalia noctalia-greeter >/dev/null
             ;;
         duxshell)
-            pacman -S --noconfirm --needed dux-{shell,gop} qt6-multimedia >/dev/null
+            retry pacman -S --noconfirm --needed dux-{shell,gop} qt6-multimedia >/dev/null
 
             id builder &>/dev/null || useradd -m builder
             mkdir -p /etc/sudoers.d

@@ -21,6 +21,10 @@ apparmor_kfdump(){
         -- "aa-features-abi -x --stdout" > /apparmor.features
 
     retry pacman -Rns --noconfirm qemu-base virtiofsd virtme-ng busybox
+
+    if [[ ! -s /apparmor.features ]]; then
+        exit 1
+    fi
 }
 
 apparmor_gencache() {

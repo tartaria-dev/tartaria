@@ -50,7 +50,7 @@ syspkgs_ambrunes() {
 }
 
 syspkgs_misc() {
-    wget -q https://github.com/1player/host-spawn/releases/download/v1.6.2/host-spawn-x86_64 -O /usr/libexec/host-spawn
+    retry wget -q https://github.com/1player/host-spawn/releases/download/v1.6.2/host-spawn-x86_64 -O /usr/libexec/host-spawn
     chmod +x /usr/libexec/host-spawn
     
     retry git clone https://github.com/vinceliuice/MacTahoe-icon-theme /tmp/macicons
