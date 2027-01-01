@@ -35,10 +35,6 @@ config_system() {
     chmod 0440 /etc/sudoers.d/00-wheel-lives-matter
     chown -R root:polkitd /etc/polkit-1/rules.d
     visudo -cf /etc/sudoers.d/00-wheel-lives-matter
-
-    echo 'cache-loc /usr/lib/apparmor/cache' >> /etc/apparmor/parser.conf
-    apparmor_parser -QTWM /apparmor.features -L /usr/lib/apparmor/cache /etc/apparmor.d/
-    rm -f /apparmor.features
 }
 
 config_services() {

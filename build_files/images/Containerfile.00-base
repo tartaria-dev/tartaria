@@ -34,24 +34,11 @@ RUN --mount=type=bind,src=build_files/scripts,dst=/build \
 
 RUN echo "::endgroup::"
 
-RUN echo "::group::=== Dump AA features ==="
-
-FROM packages AS aa-features
-
-RUN pacman -S --noconfirm qemu-base virtiofsd virtme-ng busybox && \
-    kern=$(ls /usr/lib/modules) && \
-    vng --force-9p -r "/usr/lib/modules/${kern}/vmlinuz" \
-        --append "lsm=landlock,lockdown,yama,integrity,apparmor,bpf" \
-        -- "aa-features-abi -x --stdout" > /apparmor.features
-
-RUN echo "::endgroup::"
-
 FROM packages AS base
 
 ARG IMAGE_CHANNEL
 ARG IMAGE_EDITION
 
-COPY --from=aa-features /apparmor.features /apparmor.features
 COPY --from=sysext-noctalia /out/noctalia.raw /usr/lib/dshellext/sysexts/noctalia.raw
 COPY --from=sysext-duxshell /out/duxshell.raw /usr/lib/dshellext/sysexts/duxshell.raw
 
@@ -59,8 +46,9 @@ RUN --mount=type=bind,src=build_files/scripts,dst=/build \
     --mount=type=bind,src=build_files/config,dst=/config \
     --mount=type=secret,id=secureboot_cert,required=true \
     --mount=type=tmpfs,dst=/tmp \
-    bash /build/03-sysconfig.sh && \
-    bash /build/04-finalize.sh
+    bash /build/03-apparmor.sh && \
+    bash /build/04-sysconfig.sh && \
+    bash /build/05-finalize.sh
 
 RUN rm -rf /tmp/* /tmp/.* /run/* && \
     bootc container lint
