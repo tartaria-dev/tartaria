@@ -35,6 +35,9 @@ config_system() {
     chmod 0440 /etc/sudoers.d/00-wheel-lives-matter
     chown -R root:polkitd /etc/polkit-1/rules.d
     visudo -cf /etc/sudoers.d/00-wheel-lives-matter
+
+    echo 'cache-loc /usr/lib/apparmor/cache' >> /etc/apparmor/parser.conf
+    apparmor_parser -QTWM /usr/lib/apparmor/features -L /usr/lib/apparmor/cache /etc/apparmor.d/
 }
 
 config_services() {
@@ -86,7 +89,7 @@ config_secboot() {
 ### main logic
 
 main() {
-    echo "::group::=== Configure system ==="
+    echo "::group::=== Configure system features ==="
 
     config_system
     config_services

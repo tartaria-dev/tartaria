@@ -53,7 +53,7 @@ setup_pacrepos() {
 ### main logic
 
 main() {
-    echo "::group::=== Prepare build ==="
+    echo "::group::=== Prepare image build ==="
 
     setup_buildlogs
     setup_pacdirs
