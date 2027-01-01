@@ -1,6 +1,8 @@
 # ========> system
 apparmor
 chaotic-aur/apparmor.d-git
+chaotic-aur/apparmor.d-base-git
+chaotic-aur/apparmor.d-tools-git
 base
 base-devel
 bootc/bootc
