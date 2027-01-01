@@ -86,7 +86,7 @@ config_secboot() {
 ### main logic
 
 main() {
-    echo "::group::=== Configure system ==="
+    echo "::group::=== Configure system features ==="
 
     config_system
     config_services
