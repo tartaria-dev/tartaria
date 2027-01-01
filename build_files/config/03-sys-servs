@@ -1,6 +1,7 @@
 enable apparmor.service
 enable ambourne-filesystemd.service
 enable avahi-daemon.service
+enable auditd.service
 enable bluetooth.service
 enable brew-setup.service
 enable cups-browsed.service
@@ -19,6 +20,7 @@ enable opt.mount
 enable preinstall-flatpaks.service
 enable rechunker-group-fix.service
 enable refresh-font-cache.service
+enable remove-evil-tmpfiles-config.service
 enable root.mount
 enable scx_loader.service
 enable srv.mount

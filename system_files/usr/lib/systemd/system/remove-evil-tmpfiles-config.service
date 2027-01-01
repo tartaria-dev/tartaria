@@ -1,0 +1,12 @@
+[Unit]
+Description=Remove super evil LLM-generated tmpfiles config
+Requires=systemd-tmpfiles-setup.service
+After=systemd-tmpfiles-setup.service
+ConditionPathExistsGlob=/etc/tmpfiles.d/fisherman-home-*.conf
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/find /etc/tmpfiles.d -name 'fisherman-home-*.conf' -delete
+
+[Install]
+WantedBy=multi-user.target

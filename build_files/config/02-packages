@@ -1,4 +1,6 @@
 # ========> system
+apparmor
+chaotic-aur/apparmor.d-git
 base
 base-devel
 bootc/bootc
@@ -73,7 +75,6 @@ xfsprogs
 # ========> hardware
 acpid
 amd-ucode
-apparmor
 bluez
 bluez-utils
 cups

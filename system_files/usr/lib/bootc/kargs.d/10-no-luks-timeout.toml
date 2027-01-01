@@ -1,1 +1,1 @@
-kargs=["rd.luks.options=timeout=0"]
+kargs=["rd.luks.options=timeout=0", "rootflags=x-systemd.device-timeout=0"]
