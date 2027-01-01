@@ -40,7 +40,7 @@ FROM packages AS aa-features
 
 RUN pacman -S --noconfirm qemu-base virtiofsd virtme-ng busybox && \
     kern=$(ls /usr/lib/modules) && \
-    vng -r "/usr/lib/modules/${kern}/vmlinuz" \
+    vng --force-9p -r "/usr/lib/modules/${kern}/vmlinuz" \
         --append "lsm=landlock,lockdown,yama,integrity,apparmor,bpf" \
         -- "aa-features-abi -x --stdout" > /apparmor.features
 
