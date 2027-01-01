@@ -37,7 +37,8 @@ config_system() {
     visudo -cf /etc/sudoers.d/00-wheel-lives-matter
 
     echo 'cache-loc /usr/lib/apparmor/cache' >> /etc/apparmor/parser.conf
-    apparmor_parser -QTWM /usr/lib/apparmor/features -L /usr/lib/apparmor/cache /etc/apparmor.d/
+    apparmor_parser -QTWM /apparmor.features -L /usr/lib/apparmor/cache /etc/apparmor.d/
+    rm -f /apparmor.features
 }
 
 config_services() {
